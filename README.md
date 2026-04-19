@@ -107,10 +107,3 @@ Most of this work lives inside private company repositories. The public projects
 🌏 Vietnam · UTC+7 · Bilingual (Vietnamese / English)
 
 ---
-
-[![](https://github-readme-stats.vercel.app/api?username=lamloi1109&theme=dark&hide_border=false&include_all_commits=false&count_private=true)](https://github.com/lamloi1109))
-🌏 Vietnam · UTC+7 · Bilingual (Vietnamese / English)
-
----
-
-[![](https://github-readme-stats.vercel.app/api?username=lamloi1109&theme=dark&hide_border=false&include_all_commits=false&count_private=true)](https://github.com/lamloi1109)
