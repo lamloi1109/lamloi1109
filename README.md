@@ -28,7 +28,7 @@ Most of this work lives inside private company repositories. The public projects
 
 **AI / ML stack:** vLLM · LangGraph · LightRAG · Docling · OpenWebUI · Qdrant
 **Languages:** Python · JavaScript / Node.js · Genero 4GL
-**Infrastructure:** Docker · Redis · MinIO · WebSockets · SQL Server
+**Infrastructure:** Docker · Redis · MinIO · WebSockets · SQL (MySQL, Oracle)
 **Enterprise / Legacy:** TIPTOP ERP · WinForms
 
 ---
