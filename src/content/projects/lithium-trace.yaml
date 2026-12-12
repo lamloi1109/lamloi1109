@@ -1,0 +1,69 @@
+order: 6
+code: LI-TRACE
+year: "2025–2026"
+role: lead
+mockup: app
+stack: [C#, WinForms, Serial/RS-232, NPOI, Oracle, Genero 4GL]
+tags: [Desktop, Hardware integration, Oracle, ERP, Traceability]
+title:
+  vi: Truy xuất cell pin lithium & đo IR/OCV tự động
+  en: Lithium cell traceability with automated IR/OCV testing
+  zh: "鋰電池電芯追溯與 IR/OCV 自動量測"
+summary:
+  vi: Ứng dụng trạm đọc trực tiếp máy đo nội trở/điện áp qua cổng serial, tự phân loại cell theo cấp và gắn kết quả với mã vạch; cấu hình quy trình 7 trạm quét trên ERP.
+  en: Station app that reads an internal-resistance/voltage meter over serial, grades each cell automatically and binds results to its barcode; the 7-station scan workflow is configured in the ERP.
+  zh: "站別程式透過序列埠直接讀取內阻／電壓量測儀，自動為電芯分級並將結果綁定條碼；7 站掃描流程在 ERP 上設定。"
+roleDetail:
+  vi: Người phát triển chính — ứng dụng đo ở trạm 1, ứng dụng quét serial, thiết kế ERD và chương trình cấu hình quy trình trên ERP.
+  en: Lead developer — station-1 measurement app, serial scanner app, ERD design and the ERP workflow-configuration program.
+  zh: "主要開發者 — 第 1 站量測程式、序列埠掃描程式、ERD 設計，以及 ERP 上的流程設定程式。"
+context:
+  vi: Dây chuyền pin lithium mới cần truy xuất từng cell từ khâu đo đầu vào đến đóng gói, theo quy trình khác nhau cho mỗi khách hàng và sản phẩm.
+  en: A new lithium line needed per-cell traceability from incoming measurement to packing, with workflows that vary by customer and product.
+  zh: "新的鋰電池產線需要從進料量測到包裝逐顆追溯電芯，且流程依客戶與產品而不同。"
+problem:
+  vi:
+    - Ghi tay kết quả đo dễ sai và không gắn được với từng cell.
+    - Mỗi khách hàng/sản phẩm có thứ tự trạm quét khác nhau.
+  en:
+    - Hand-written measurements were error-prone and not linked to individual cells.
+    - Each customer/product has a different station sequence.
+  zh:
+    - "手寫量測結果容易出錯，也無法對應到每顆電芯。"
+    - "每個客戶／產品的掃描站順序都不同。"
+solution:
+  vi:
+    - App WinForms điều khiển máy đo qua serial, phân cấp cell theo ngưỡng, vẽ biểu đồ và xuất Excel.
+    - App quét serial đưa dữ liệu vào bảng trung gian rồi đồng bộ lên ERP.
+    - Chương trình ERP (Genero 4GL) cấu hình quy trình Xưởng → Dây chuyền → Khách hàng → Sản phẩm → chuỗi trạm.
+    - Bộ test case cho từng trạm.
+  en:
+    - WinForms app drives the meter over serial, grades cells by threshold, charts results and exports to Excel.
+    - Serial scanner app stages data and syncs it into the ERP.
+    - ERP program (Genero 4GL) configures Workshop → Line → Customer → Product → station sequence.
+    - Test cases written for every station.
+  zh:
+    - "WinForms 程式透過序列埠控制量測儀，依門檻為電芯分級、繪製圖表並匯出 Excel。"
+    - "序列埠掃描程式將資料寫入中介表，再同步到 ERP。"
+    - "ERP 程式（Genero 4GL）設定 廠區 → 產線 → 客戶 → 產品 → 站別順序。"
+    - "為每一站撰寫測試案例。"
+results:
+  vi:
+    - Kết quả đo được ghi tự động và gắn với mã vạch từng cell.
+    - Quy trình trạm thay đổi bằng cấu hình trên ERP, không cần sửa code.
+  en:
+    - Measurements recorded automatically and bound to each cell's barcode.
+    - Station workflows change through ERP configuration, not code changes.
+  zh:
+    - "量測結果自動記錄並綁定每顆電芯的條碼。"
+    - "站別流程透過 ERP 設定調整，不需修改程式。"
+highlights:
+  - value: "7"
+    label: { vi: trạm trong quy trình, en: stations in the workflow, zh: "流程站數" }
+architecture:
+  - layer: { vi: Thiết bị, en: Equipment, zh: "設備" }
+    nodes: [IR/OCV meter, Barcode scanner]
+  - layer: { vi: Trạm, en: Station, zh: "站別" }
+    nodes: [WinForms measurement app, Serial scanner app]
+  - layer: { vi: ERP, en: ERP, zh: "ERP" }
+    nodes: [Staging tables, Workflow config (4GL), Oracle]

@@ -1,0 +1,76 @@
+order: 2
+code: TV-DASH
+year: "2026"
+role: solo
+mockup: kpi
+stack: [Next.js 14, React 18, PHP, PDO, Oracle 10g, Apache]
+tags: [Web, Next.js, PHP, Oracle, Dashboard, Real-time]
+title:
+  vi: Nền tảng TV Dashboard dùng chung cho nhà máy
+  en: Shared TV dashboard platform for the factory floor
+  zh: "工廠現場共用的電視看板平台"
+summary:
+  vi: Một ứng dụng dashboard duy nhất cho mọi TV trong xưởng — mỗi màn hình chỉ là một cấu hình. Pilot đầu tiên hiển thị sản lượng, Pass/NG và lưới SPC theo chuyền cho công đoạn xả điện.
+  en: One dashboard app for every TV on the shop floor — each screen is just configuration. The first pilot shows output, Pass/NG and a per-line SPC grid for the battery discharge process.
+  zh: "現場所有電視共用同一套看板程式 — 每個畫面只是一份設定。首個試行畫面顯示電池放電製程的產量、Pass/NG 與各產線 SPC 表格。"
+roleDetail:
+  vi: Làm một mình — viết PRD, chia task, thiết kế kiến trúc, frontend, PHP read API và kiểm thử trên TV thật.
+  en: Sole developer — wrote the PRD, split tasks, designed the architecture, built the frontend and PHP read API, and validated on real TVs.
+  zh: "獨立開發 — 撰寫 PRD、拆分任務、設計架構、開發前端與 PHP 讀取 API，並在實際電視上驗證。"
+context:
+  vi: Trước đây mỗi khi một chuyền hay phòng ban cần trình chiếu số liệu, IT lại làm một website riêng với SQL/API riêng.
+  en: Previously, every time a line or department wanted data on a TV, IT built a separate website with its own SQL and API.
+  zh: "過去每當某條產線或部門想把資料放上電視，IT 就得另外做一個網站，各自有自己的 SQL 與 API。"
+problem:
+  vi:
+    - Mã nguồn phân mảnh, logic biểu đồ và truy vấn bị copy-paste nhiều nơi.
+    - Khó bàn giao khi người phát triển nghỉ việc vì không có chuẩn chung.
+    - Mỗi TV gọi thẳng vào database nguồn, không có gom request hay cache.
+  en:
+    - Fragmented codebases with chart and query logic copy-pasted everywhere.
+    - Hard handovers when a developer left, because there was no shared standard.
+    - Every TV hit the source database directly, with no request de-duplication or caching.
+  zh:
+    - "程式碼零散，圖表與查詢邏輯到處複製貼上。"
+    - "沒有共同標準，開發人員離職時交接困難。"
+    - "每台電視都直接查詢來源資料庫，沒有請求去重與快取。"
+solution:
+  vi:
+    - Một ứng dụng Next.js static export phục vụ qua Apache; TV phân biệt bằng URL/cấu hình thay vì codebase riêng.
+    - Data layer dùng chung (polling, đồng bộ ca, tự phục hồi khi dữ liệu cũ) và bộ widget tái sử dụng.
+    - PHP read API chỉ đọc, validate request và trả 400 trước khi mở kết nối Oracle.
+    - Màn hình pilot - 4 KPI, bảng SPC theo chuyền tự phân trang mỗi 15 giây, cảnh báo khi tỷ lệ NG > 10%.
+  en:
+    - A single Next.js static export served by Apache; TVs differ by URL/config instead of separate codebases.
+    - Shared data layer (polling, shift sync, stale-data recovery) and reusable widgets.
+    - Read-only PHP API that validates requests and returns 400 before opening an Oracle connection.
+    - Pilot screen - 4 KPIs, a per-line SPC table that paginates every 15 s, and alarms when the NG rate exceeds 10%.
+  zh:
+    - "單一 Next.js 靜態匯出由 Apache 提供；各電視只以 URL／設定區分，而非各自一套程式碼。"
+    - "共用資料層（輪詢、班別同步、資料過期復原）與可重複使用的元件。"
+    - "唯讀 PHP API，先驗證請求，在開啟 Oracle 連線前即回傳 400。"
+    - "試行畫面 — 4 項 KPI、每 15 秒換頁的產線 SPC 表格，NG 率超過 10% 時告警。"
+results:
+  vi:
+    - Màn hình mới chỉ cần thêm cấu hình hoặc widget, không tạo website mới.
+    - Pilot chạy bằng dữ liệu thật trên TV xưởng, kiểm thử chạy dài hạn.
+  en:
+    - A new screen needs only config or a widget, never a new website.
+    - Pilot running on real data on shop-floor TVs, with long-run testing.
+  zh:
+    - "新增畫面只需設定或一個元件，不必再做新網站。"
+    - "試行畫面已在現場電視上以實際資料運行，並通過長時間測試。"
+highlights:
+  - value: "1"
+    label: { vi: codebase cho mọi TV, en: codebase for all TVs, zh: "套程式碼供所有電視" }
+  - value: "15s"
+    label: { vi: chu kỳ phân trang SPC, en: SPC page cycle, zh: "SPC 換頁週期" }
+  - value: ">10%"
+    label: { vi: ngưỡng cảnh báo NG, en: NG alarm threshold, zh: "NG 告警門檻" }
+architecture:
+  - layer: { vi: TV xưởng, en: Shop-floor TV, zh: "現場電視" }
+    nodes: [Browser kiosk, Next.js static app]
+  - layer: { vi: Máy chủ, en: Server, zh: "伺服器" }
+    nodes: [Apache, PHP read API (PDO)]
+  - layer: { vi: Dữ liệu, en: Data, zh: "資料" }
+    nodes: [Oracle 10g (batch header/detail)]

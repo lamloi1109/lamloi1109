@@ -1,0 +1,76 @@
+order: 4
+code: DCH-SPC
+year: "2026"
+role: solo
+mockup: spc
+stack: [C#, .NET 4.6, Entity Framework 6, SQLite, PHP, Oracle 10g, PL/SQL]
+tags: [Desktop, IoT, PHP, Oracle, SPC, Real-time]
+title:
+  vi: Giám sát SPC xả điện real-time phục vụ audit khách hàng
+  en: Real-time discharge SPC monitoring for a customer audit
+  zh: "因應客戶稽核的放電 SPC 即時監控"
+summary:
+  vi: Agent C# đọc file kết quả của máy xả điện mà không can thiệp vào phần mềm máy, đệm cục bộ bằng SQLite và đẩy về Oracle để tính SPC và hiển thị cảnh báo theo chuyền.
+  en: A C# agent reads the discharge machines' result files without touching the machine software, buffers locally in SQLite and pushes to Oracle for SPC and per-line alarms.
+  zh: "C# 代理程式在不更動機台軟體的前提下讀取放電機的結果檔，以 SQLite 本地暫存，再送至 Oracle 計算 SPC 並依產線顯示告警。"
+roleDetail:
+  vi: Làm một mình — viết PRD và thiết kế kiến trúc, agent thu thập, API ghi, thủ tục PL/SQL và triển khai cho các xưởng.
+  en: Sole developer — PRD and architecture, collector agent, write API, PL/SQL procedures and rollout to the workshops.
+  zh: "獨立開發 — PRD 與架構、資料收集代理、寫入 API、PL/SQL 程序，以及各廠區的導入。"
+context:
+  vi: Một khách hàng lớn yêu cầu chứng minh kiểm soát chất lượng công đoạn xả điện bằng SPC theo thời gian thực. Máy xả điện chạy phần mềm LabVIEW của nhà cung cấp và chỉ ghi kết quả ra file CSV.
+  en: A major customer required real-time SPC evidence for the discharge test. The machines run vendor LabVIEW software that only writes results to CSV files.
+  zh: "一家主要客戶要求提供放電測試的即時 SPC 佐證。機台執行供應商的 LabVIEW 軟體，只會把結果寫入 CSV 檔。"
+problem:
+  vi:
+    - Không được sửa phần mềm máy; file CSV đang bị LabVIEW giữ để ghi nối tiếp (đọc độc quyền sẽ làm máy lỗi).
+    - Mạng xưởng không ổn định nhưng không được mất mẻ dữ liệu nào.
+    - Mỗi mẻ gồm 16 kênh, cần tổng hợp SPC theo chuyền và theo ca.
+  en:
+    - The machine software cannot be modified; LabVIEW holds the CSV open while appending (an exclusive read would break it).
+    - Shop-floor network is unreliable, yet no batch may be lost.
+    - Each batch has 16 channels and must roll up into SPC by line and by shift.
+  zh:
+    - "不得修改機台軟體；LabVIEW 持續開啟 CSV 追加寫入（獨佔讀取會讓機台出錯）。"
+    - "現場網路不穩，但任何一批資料都不能遺失。"
+    - "每批有 16 個通道，需依產線與班別彙整 SPC。"
+solution:
+  vi:
+    - Agent C# theo dõi file không xâm lấn, mở file ở chế độ chia sẻ và chỉ đọc phần mới ghi thêm.
+    - Hàng đợi SQLite cục bộ (store-and-forward) - gửi lại khi mạng phục hồi, idempotent ở phía server.
+    - PHP API ghi gọi stored procedure Oracle; PL/SQL tính tổng hợp SPC theo khung giờ.
+    - Đóng gói ClickOnce để cập nhật agent tập trung.
+  en:
+    - Non-invasive C# file watcher that opens files in shared mode and reads only newly appended rows.
+    - Local SQLite store-and-forward queue - resends after outages, idempotent on the server.
+    - PHP write API calls Oracle stored procedures; PL/SQL computes time-bucketed SPC summaries.
+    - ClickOnce packaging for centrally managed agent updates.
+  zh:
+    - "非侵入式的 C# 檔案監看程式，以共用模式開檔，只讀取新增的資料列。"
+    - "本地 SQLite 儲存轉送佇列 — 斷線後重送，伺服器端具冪等性。"
+    - "PHP 寫入 API 呼叫 Oracle 預存程序；PL/SQL 依時段計算 SPC 彙總。"
+    - "以 ClickOnce 封裝，集中管理代理程式的更新。"
+results:
+  vi:
+    - Đang chạy production, cung cấp dữ liệu cho dashboard TV và hồ sơ audit khách hàng.
+    - Không cần thay đổi phần mềm hay thiết bị của nhà cung cấp.
+  en:
+    - In production, feeding the TV dashboard and the customer audit records.
+    - Zero changes to vendor software or equipment.
+  zh:
+    - "已正式上線，供電視看板與客戶稽核紀錄使用。"
+    - "供應商的軟體與設備完全不需變更。"
+highlights:
+  - value: "16"
+    label: { vi: kênh mỗi mẻ, en: channels per batch, zh: "每批通道數" }
+  - value: "0"
+    label: { vi: thay đổi trên máy, en: changes to machines, zh: "機台變更" }
+architecture:
+  - layer: { vi: Máy xả điện, en: Discharge machine, zh: "放電機" }
+    nodes: [LabVIEW HMI, CSV files]
+  - layer: { vi: Agent trạm, en: Station agent, zh: "站別代理" }
+    nodes: [C# file watcher, SQLite buffer]
+  - layer: { vi: Máy chủ, en: Server, zh: "伺服器" }
+    nodes: [PHP write API, Oracle PL/SQL (SPC)]
+  - layer: { vi: Hiển thị, en: Presentation, zh: "呈現" }
+    nodes: [TV dashboard, Audit reports]

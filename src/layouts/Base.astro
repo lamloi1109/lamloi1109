@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import { t, asset, href, langs, langLabel, htmlLang, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; title: string; description: string; altPath: string }
+const { lang, title, description, altPath } = Astro.props;
+const s = t(lang);
+const others = langs.filter((l) => l !== lang);
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    {others.map((o) => <link rel="alternate" hreflang={htmlLang[o]} href={href(o, altPath)} />)}
+    <script is:inline>
+      if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <div class="hazard h-1 opacity-80"></div>
+    <header class="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur">
+      <nav class="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3 text-sm">
+        <a href={href(lang)} class="flex items-center gap-2 font-mono font-semibold">
+          <span class="led led-blink"></span>{profile.name}
+        </a>
+        <div class="ml-auto hidden gap-5 text-muted sm:flex">
+          <a class="hover:text-accent" href={`${href(lang)}#featured`}>{s.featured}</a>
+          <a class="hover:text-accent" href={`${href(lang)}#skills`}>{s.skills}</a>
+          <a class="hover:text-accent" href={`${href(lang)}#contact`}>{s.contact}</a>
+        </div>
+        <div class="ml-auto flex items-center gap-2 sm:ml-0">
+          {others.map((o) => <a href={href(o, altPath)} lang={htmlLang[o]} class="rounded border border-line px-2 py-1 font-mono text-xs hover:border-accent">{langLabel[o]}</a>)}
+          <button id="theme" aria-label={s.theme} class="rounded border border-line px-2 py-1 font-mono text-xs hover:border-accent">◐</button>
+        </div>
+      </nav>
+    </header>
+    <main class="mx-auto max-w-6xl px-5"><slot /></main>
+    <footer class="mx-auto max-w-6xl border-t border-line px-5 py-8 text-xs text-muted">
+      <p>{s.privacy}</p>
+    </footer>
+    <script>
+      document.getElementById('theme')?.addEventListener('click', () => {
+        const light = document.documentElement.classList.toggle('light');
+        localStorage.setItem('theme', light ? 'light' : 'dark');
+      });
+    </script>
+  </body>
+</html>

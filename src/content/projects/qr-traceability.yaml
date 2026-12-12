@@ -1,0 +1,79 @@
+order: 3
+code: QR-TRACE
+year: "2025–2026"
+role: team
+mockup: flow
+stack: [VB.NET, C#, WinForms, PHP, MySQL, Pentaho ETL, Oracle, SQLite, Crystal Reports]
+tags: [Desktop, PHP, Oracle, MySQL, ETL, Traceability, Reporting]
+title:
+  vi: Nền tảng truy xuất QR toàn chuyền sản xuất
+  en: Production-line QR traceability platform
+  zh: "產線 QR 追溯平台"
+summary:
+  vi: Mỗi bình ắc quy mang một tem QR được quét qua từng trạm. Dữ liệu đi từ app trạm quét → API biên tại mỗi xưởng → ETL về CSDL MES → báo cáo, đối soát và SPC.
+  en: Every battery carries a QR label scanned at each station. Data flows from scan-station apps → per-plant edge API → ETL into the MES database → reports, reconciliation and SPC.
+  zh: "每顆電池貼有 QR 標籤，在各站掃描。資料由掃描站程式 → 各廠邊緣 API → ETL 進 MES 資料庫 → 報表、比對與 SPC。"
+roleDetail:
+  vi: Thành viên nhóm. Phụ trách PHP edge API, các job ETL Pentaho và đối soát dữ liệu giữa quét QR với cân/tự kiểm.
+  en: Team member. Owned the PHP edge API, the Pentaho ETL jobs and reconciliation of QR scans against weighing and self-test data.
+  zh: "團隊成員。負責 PHP 邊緣 API、Pentaho ETL 作業，以及 QR 掃描與秤重、自檢資料的比對。"
+context:
+  vi: Nhà máy có 3 xưởng, mỗi bình đi qua nhiều trạm (khâu trước, trước acid, acid, trước đóng gói). Ban quản lý cần biết mỗi bình đang ở đâu, lệnh sản xuất đã chạy bao nhiêu và chênh lệch giữa các nguồn đo.
+  en: The plant has 3 workshops and each battery passes several stations (pre-process, pre-acid, acid, pre-packing). Management needs to know where each battery is, how far each work order has progressed, and where measurement sources disagree.
+  zh: "工廠有 3 個廠區，每顆電池經過多個站別（前段、加酸前、加酸、包裝前）。管理層需要知道每顆電池在哪裡、每張工單的進度，以及各量測來源之間的差異。"
+problem:
+  vi:
+    - Trạm quét phải chạy được khi mạng tới máy chủ trung tâm chập chờn.
+    - Phải chặn lỗi ngay tại trạm - quét sai thứ tự trạm, quét vượt số lượng kế hoạch, tem vô hiệu.
+    - Dữ liệu cân, tự kiểm và quét QR ghi nhận độc lập nên thường lệch nhau.
+  en:
+    - Scan stations must keep working when the link to the central server is unreliable.
+    - Errors must be stopped at the station - wrong station order, scanning beyond the planned quantity, voided labels.
+    - Weighing, self-test and QR scans are recorded independently and often disagree.
+  zh:
+    - "與中央伺服器連線不穩時，掃描站仍須正常運作。"
+    - "必須在站上就擋下錯誤 — 站別順序錯誤、掃描超過計畫數量、已作廢的標籤。"
+    - "秤重、自檢與 QR 掃描各自記錄，經常對不上。"
+solution:
+  vi:
+    - App trạm (WinForms) gọi API biên đặt tại từng xưởng, ghi vào MySQL cục bộ; kiểm tra quy trình và trả mã lỗi ngay lúc quét.
+    - Chống lỗi tại trạm bằng stored procedure - khống chế điện cực theo sản phẩm của khách hàng, thiết lập ca không quá 12 giờ, cảnh báo email khi cài sản phẩm mới mà còn tồn kho.
+    - Job Pentaho đồng bộ định kỳ từ MySQL biên về Oracle MES.
+    - Báo cáo Crystal Reports và BI cho sản lượng theo ca, theo lệnh sản xuất.
+    - Công cụ đối soát ghép lượt quét với lượt cân/tự kiểm theo thứ tự thời gian, xuất biểu đồ chênh lệch theo ca.
+  en:
+    - Station apps (WinForms) call an edge API in each workshop backed by local MySQL; routing is validated and error codes returned at scan time.
+    - Error-proofing at the station via stored procedures - customer-specific electrode checks, shifts capped at 12 hours, and email alerts when a new product is set up while old stock remains.
+    - Pentaho jobs sync edge MySQL into Oracle MES on a schedule.
+    - Crystal Reports and BI for output by shift and by work order.
+    - A reconciliation tool pairs scans with weighing/self-test records in time order and charts per-shift discrepancies.
+  zh:
+    - "站別程式（WinForms）呼叫各廠區的邊緣 API，後端為本地 MySQL；掃描當下即驗證途程並回傳錯誤碼。"
+    - "以預存程序在站上防呆 — 依客戶檢查極板、班別上限 12 小時，新產品設定時若仍有舊庫存則寄送郵件提醒。"
+    - "Pentaho 作業定時將邊緣 MySQL 同步到 Oracle MES。"
+    - "以 Crystal Reports 與 BI 呈現各班別、各工單的產量。"
+    - "比對工具依時間順序配對掃描與秤重／自檢紀錄，並以圖表呈現各班差異。"
+results:
+  vi:
+    - Truy xuất được từng bình theo tem QR trên cả 3 xưởng.
+    - Phát hiện và lượng hoá chênh lệch giữa các nguồn đo theo từng ca.
+  en:
+    - Every battery traceable by its QR label across all 3 workshops.
+    - Discrepancies between measurement sources detected and quantified per shift.
+  zh:
+    - "3 個廠區的每顆電池皆可透過 QR 標籤追溯。"
+    - "各量測來源之間的差異可依班別偵測並量化。"
+highlights:
+  - value: "3"
+    label: { vi: xưởng, en: workshops, zh: "個廠區" }
+  - value: "4+"
+    label: { vi: trạm quét mỗi bình, en: scan stations per battery, zh: "每顆電池的掃描站" }
+architecture:
+  - layer: { vi: Trạm quét, en: Scan stations, zh: "掃描站" }
+    nodes: [WinForms station apps, Barcode scanners]
+  - layer: { vi: Biên (mỗi xưởng), en: Edge (per plant), zh: "邊緣（各廠）" }
+    nodes: [PHP edge API, MySQL]
+  - layer: { vi: Trung tâm, en: Central, zh: "中央" }
+    nodes: [Pentaho ETL, Oracle MES, ERP]
+  - layer: { vi: Báo cáo, en: Reporting, zh: "報表" }
+    nodes: [Crystal Reports, BI, Reconciliation charts]

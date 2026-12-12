@@ -1,0 +1,76 @@
+order: 5
+code: OEE-RT
+year: "2026"
+role: lead
+mockup: kpi
+stack: [C#, WinForms, .NET 4.6.2, SunnyUI, Oracle 10g, PL/SQL, Oracle CQN, DBMS_SCHEDULER, ClickOnce]
+tags: [Desktop, Oracle, Dashboard, Real-time, Database design]
+title:
+  vi: Dashboard hiệu suất (OEE) real-time hướng sự kiện
+  en: Event-driven real-time OEE dashboard
+  zh: "事件驅動的即時效率（OEE）看板"
+summary:
+  vi: Thay truy vấn tổng hợp nặng chạy mỗi lần refresh bằng kiến trúc trigger → hàng đợi → bảng tổng hợp → push notification, đưa số liệu lên TV xưởng trong vòng vài giây.
+  en: Replaced a heavy aggregation query run on every refresh with a trigger → queue → summary table → push notification design, getting numbers onto shop-floor TVs within seconds.
+  zh: "把每次重新整理都執行的沉重彙總查詢，改為 trigger → 佇列 → 彙總表 → 推播通知的架構，數秒內就能把數據送上現場電視。"
+roleDetail:
+  vi: Người phát triển chính — thiết kế pipeline PL/SQL, ứng dụng WinForms và quy trình phát hành.
+  en: Lead developer — designed the PL/SQL pipeline, the WinForms app and the release process.
+  zh: "主要開發者 — 設計 PL/SQL 流程、WinForms 程式與發佈流程。"
+context:
+  vi: Dashboard hiệu suất cũ chạy một truy vấn CTE nhiều tầng trên các bảng nguồn mỗi lần refresh, trong khi ETL đang bulk insert liên tục vào chính các bảng đó.
+  en: The old efficiency dashboard ran a multi-stage CTE over source tables on every refresh, while ETL was bulk-inserting into those same tables.
+  zh: "舊的效率看板每次重新整理都在來源資料表上執行多層 CTE 查詢，而 ETL 同時不斷對這些資料表大量寫入。"
+problem:
+  vi:
+    - Truy vấn nặng xung đột với ETL, làm chậm cả hai.
+    - Oracle 10g không có materialized view real-time; FAST REFRESH quá phức tạp với nhiều JOIN và DB link.
+    - TV phải chạy liên tục 24/7, không rò rỉ bộ nhớ.
+  en:
+    - The heavy query contended with ETL and slowed both down.
+    - Oracle 10g has no real-time materialized views; FAST REFRESH was impractical with many joins and DB links.
+    - TVs run 24/7 and must not leak memory.
+  zh:
+    - "沉重的查詢與 ETL 互相爭用，兩邊都變慢。"
+    - "Oracle 10g 沒有即時的 materialized view；在大量 JOIN 與 DB link 下，FAST REFRESH 不切實際。"
+    - "電視 24/7 運行，不能有記憶體洩漏。"
+solution:
+  vi:
+    - Trigger AFTER INSERT siêu nhẹ (~1 ms) chỉ đẩy "dirty key" vào bảng hàng đợi, có dedupe.
+    - Job DBMS_SCHEDULER mỗi 2 giây gom hàng đợi, tính lại và MERGE vào bảng tổng hợp.
+    - Oracle Continuous Query Notification đẩy sự kiện tới WinForms; tự chuyển sang polling khi CQN lỗi và thử kết nối lại định kỳ.
+    - Lưới KPI tô màu theo ngưỡng; loại dữ liệu máy test khỏi production.
+  en:
+    - Ultra-light AFTER INSERT trigger (~1 ms) that only enqueues a de-duplicated "dirty key".
+    - A DBMS_SCHEDULER job drains the queue every 2 s, re-aggregates and MERGEs into a summary table.
+    - Oracle Continuous Query Notification pushes events to WinForms; falls back to polling if CQN fails and retries periodically.
+    - Threshold colour-coded KPI grid; test-machine data excluded from production.
+  zh:
+    - "極輕量的 AFTER INSERT trigger（約 1 ms），只把去重後的「dirty key」放入佇列。"
+    - "DBMS_SCHEDULER 作業每 2 秒清空佇列、重新彙總並 MERGE 到彙總表。"
+    - "Oracle Continuous Query Notification 將事件推送到 WinForms；CQN 失敗時自動改為輪詢並定期重試。"
+    - "KPI 表格依門檻著色；測試機資料排除在正式資料之外。"
+results:
+  vi:
+    - Mục tiêu thiết kế - độ trễ end-to-end ≤ 3 giây, không làm giảm quá 10% thông lượng ETL.
+    - Tách hoàn toàn chi phí tổng hợp khỏi đường ghi của ETL.
+  en:
+    - Design targets - ≤ 3 s end-to-end latency, under 10% impact on ETL throughput.
+    - Aggregation cost fully decoupled from the ETL write path.
+  zh:
+    - "設計目標 — 端到端延遲 ≤ 3 秒，對 ETL 吞吐量的影響低於 10%。"
+    - "彙總成本與 ETL 寫入路徑完全分離。"
+highlights:
+  - value: "≤3s"
+    label: { vi: độ trễ mục tiêu, en: target latency, zh: "目標延遲" }
+  - value: "~1ms"
+    label: { vi: chi phí trigger, en: trigger cost, zh: "trigger 成本" }
+  - value: "2s"
+    label: { vi: chu kỳ gom hàng đợi, en: queue drain cycle, zh: "佇列處理週期" }
+architecture:
+  - layer: { vi: Nguồn, en: Source, zh: "來源" }
+    nodes: [Scan stations, ETL bulk insert]
+  - layer: { vi: Oracle, en: Oracle, zh: "Oracle" }
+    nodes: [AFTER INSERT trigger, Dirty-key queue, Scheduler drainer, Summary table]
+  - layer: { vi: Hiển thị, en: Presentation, zh: "呈現" }
+    nodes: [CQN push, WinForms TV app]

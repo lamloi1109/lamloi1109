@@ -1,0 +1,85 @@
+order: 2.5
+code: AI-RAG
+year: "2025–2026"
+role: solo
+mockup: chat
+stack: [LightRAG, Open WebUI, Python, Docker, MinIO, Pentaho, vLLM, GitHub Actions]
+tags: [AI, RAG, AI agents, Python, Docker, DevOps]
+title:
+  vi: Trợ lý AI tri thức nội bộ theo từng bộ phận
+  en: Department-scoped internal AI knowledge assistant
+  zh: "依部門劃分權限的內部 AI 知識助理"
+summary:
+  vi: Hệ thống hỏi đáp tài liệu nội bộ chạy on-premise - mỗi bộ phận một không gian tri thức riêng, có phân quyền, và một agent điều phối để trả lời câu hỏi liên bộ phận.
+  en: On-premise Q&A over internal documents - each department gets its own knowledge workspace with access control, and a routing agent answers cross-department questions.
+  zh: "在公司內部運行的文件問答系統 — 每個部門擁有獨立的知識空間與存取控制，跨部門問題由路由代理負責回答。"
+roleDetail:
+  vi: Làm một mình — nghiên cứu, dựng pipeline nạp tài liệu, viết agent điều phối, tùy biến giao diện chat, phân quyền, backup/restore và tài liệu hệ thống.
+  en: Sole developer — research, ingestion pipeline, routing agent, chat UI customisation, access control, backup/restore and system documentation.
+  zh: "獨立開發 — 研究、文件匯入流程、路由代理、聊天介面客製、權限控管、備份／還原與系統文件。"
+context:
+  vi: Tài liệu quy trình, hướng dẫn và biểu mẫu nằm rải rác theo từng bộ phận. Công ty muốn nhân viên hỏi bằng ngôn ngữ tự nhiên, nhưng dữ liệu không được rời khỏi mạng nội bộ và người của bộ phận này không được đọc tài liệu của bộ phận khác.
+  en: Procedures, guides and forms were scattered across departments. The company wanted staff to ask in natural language, but data could not leave the internal network and one department must not read another's documents.
+  zh: "作業程序、說明與表單分散在各部門。公司希望員工能以自然語言提問，但資料不得離開內部網路，且部門之間不能互看文件。"
+problem:
+  vi:
+    - Phải chạy hoàn toàn on-premise, kể cả model ngôn ngữ.
+    - Tách tri thức theo bộ phận nhưng vẫn trả lời được câu hỏi cần thông tin từ nhiều bộ phận.
+    - Agent định tuyến dễ rơi vào vòng lặp hỏi đi hỏi lại cùng một câu.
+    - Dữ liệu dạng bảng khó truy hồi nếu chỉ nhúng thô.
+  en:
+    - Everything had to run on-premise, including the language model.
+    - Knowledge is separated per department, yet some questions need information from several.
+    - The routing agent tended to loop, asking the same question repeatedly.
+    - Tabular data retrieves poorly when embedded raw.
+  zh:
+    - "全部必須在公司內部運行，包含語言模型。"
+    - "知識依部門區隔，但有些問題需要多個部門的資訊。"
+    - "路由代理容易陷入迴圈，重複詢問同一個問題。"
+    - "表格資料直接嵌入時，檢索效果不佳。"
+solution:
+  vi:
+    - Mỗi bộ phận một workspace LightRAG, thêm một workspace cho tài liệu dùng chung; phân quyền theo bộ phận của người dùng.
+    - Nạp tài liệu tự động - thả file vào thư mục hoặc tải lên kho tri thức sẽ phát sự kiện (MinIO) đẩy vào pipeline lập chỉ mục.
+    - Agent điều phối - câu xã giao trả lời thẳng bằng LLM; câu đơn giản tìm đúng bộ phận và hỏi một lần; câu phức tạp được chia nhỏ, giới hạn tối đa 5 vòng và khử câu hỏi trùng lặp.
+    - Chuyển bảng thành mô tả bằng lời (metadata → verbalization) trước khi lập chỉ mục; pipeline trả lời dạng stream.
+    - Tùy biến Open WebUI; GitHub Actions tự build Docker image mỗi lần commit.
+    - Script backup/restore toàn bộ source và volume, tự cài đặt môi trường trên máy mới.
+  en:
+    - One LightRAG workspace per department plus a shared-documents workspace; access follows the user's departments.
+    - Automatic ingestion - dropping a file in a folder or uploading to the knowledge base fires an event (MinIO) into the indexing pipeline.
+    - Routing agent - small talk goes straight to the LLM; simple questions hit the right department once; complex ones are decomposed, capped at 5 loops with duplicate-question suppression.
+    - Tables are verbalised (metadata → natural language) before indexing; answers are streamed.
+    - Customised Open WebUI; GitHub Actions builds the Docker image on every commit.
+    - Backup/restore scripts for all source and volumes, including environment setup on a fresh machine.
+  zh:
+    - "每個部門一個 LightRAG 工作區，另有共用文件工作區；存取權限依使用者所屬部門決定。"
+    - "自動匯入 — 把檔案放進資料夾或上傳到知識庫，即由事件（MinIO）觸發索引流程。"
+    - "路由代理 — 閒聊直接交給 LLM；簡單問題只查一次正確的部門；複雜問題先拆解，最多 5 輪並過濾重複問題。"
+    - "表格在索引前先轉成自然語言（中繼資料 → 敘述）；回答以串流方式輸出。"
+    - "客製 Open WebUI；每次提交由 GitHub Actions 建置 Docker 映像檔。"
+    - "完整的原始碼與 volume 備份／還原腳本，包含在新機器上建立環境。"
+results:
+  vi:
+    - Hỏi ngoài phạm vi bộ phận thì hệ thống từ chối đúng theo quyền; người thuộc nhiều bộ phận được tổng hợp câu trả lời từ các bộ phận liên quan.
+    - Khôi phục được toàn bộ hệ thống sang máy khác bằng script; chạy ổn định trên GPU.
+  en:
+    - Out-of-scope questions are refused according to permissions; users in several departments get answers synthesised across them.
+    - The whole system can be restored onto another machine by script; runs stably on GPU.
+  zh:
+    - "超出權限範圍的問題會被拒絕；屬於多個部門的使用者可得到跨部門彙整的答案。"
+    - "整套系統可用腳本還原到另一台機器；在 GPU 上穩定運行。"
+highlights:
+  - value: "100%"
+    label: { vi: on-premise, en: on-premise, zh: "內部部署" }
+  - value: "5"
+    label: { vi: vòng suy luận tối đa, en: max reasoning loops, zh: "最多推理輪數" }
+architecture:
+  - layer: { vi: Người dùng, en: Users, zh: "使用者" }
+    nodes: [Open WebUI (custom), Department permissions]
+  - layer: { vi: Điều phối, en: Orchestration, zh: "協調層" }
+    nodes: [Routing agent, Question rewriting, Streaming pipeline]
+  - layer: { vi: Tri thức, en: Knowledge, zh: "知識庫" }
+    nodes: [LightRAG workspaces, Local LLM (GPU)]
+  - layer: { vi: Nạp dữ liệu, en: Ingestion, zh: "文件匯入" }
+    nodes: [MinIO events, Folder sync (ETL), Table verbalisation]

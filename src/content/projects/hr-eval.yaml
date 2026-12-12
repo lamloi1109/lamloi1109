@@ -1,0 +1,85 @@
+order: 1
+code: HR-EVAL
+year: "2026"
+role: solo
+mockup: web
+stack: [Next.js 14, TypeScript, React 18, PHP 7.4, Oracle, SQL Server, Apache, SSE, PHPUnit]
+tags: [Web, Next.js, PHP, Oracle, SQL Server, Testing]
+title:
+  vi: Hệ thống đánh giá nhân sự theo sơ đồ tổ chức
+  en: Org-chart-driven personnel evaluation system
+  zh: "依組織圖運作的人員考核系統"
+summary:
+  vi: Web app nội bộ cho phép cấp trên đánh giá OK/NG cấp dưới theo cây tổ chức lấy trực tiếp từ hệ thống BPM, có vòng phản hồi nhiều bước, thống kê và thông báo real-time.
+  en: Internal web app where managers rate reports OK/NG along an org tree pulled live from the BPM system, with a multi-step response loop, statistics and real-time notifications.
+  zh: "內部網站：主管依 BPM 系統即時取得的組織樹，對部屬給予 OK/NG 評核，並具備多階段回覆流程、統計與即時通知。"
+roleDetail:
+  vi: Làm một mình toàn bộ — phân tích nghiệp vụ, viết ADR, thiết kế CSDL, frontend, REST API, kiểm thử tự động và triển khai lên Windows Server.
+  en: Sole developer end to end — requirements, ADRs, database design, frontend, REST API, automated tests and deployment to Windows Server.
+  zh: "獨立開發全流程 — 需求、ADR、資料庫設計、前端、REST API、自動化測試，以及部署到 Windows Server。"
+context:
+  vi: Công ty cần số hoá việc ghi nhận đánh giá hiệu quả và tác phong nhân sự. Quyền đánh giá không gắn với chức danh mà phụ thuộc quan hệ quản lý — một người có thể là cấp trên của người này nhưng là cấp dưới của người khác, có thể kiêm nhiệm nhiều phòng ban.
+  en: The company needed to digitise how staff performance and conduct are recorded. Evaluation rights follow reporting lines, not job titles — the same person can be one colleague's manager and another's report, and may hold roles in several departments.
+  zh: "公司需要將員工績效與紀律的紀錄數位化。評核權限依彙報關係而非職稱決定 — 同一個人可能是某位同事的主管，同時又是另一位的部屬，也可能在多個部門兼任職務。"
+problem:
+  vi:
+    - Cây tổ chức nằm trong hệ thống BPM (SQL Server), thay đổi liên tục; dữ liệu đánh giá phải lưu ở Oracle.
+    - Bản ghi lịch sử không được sai lệch khi nhân sự chuyển phòng, thăng chức hay đổi quản lý.
+    - Hạ tầng bắt buộc là Apache + PHP 7.4 trên Windows Server, không được chạy Node.js ở production.
+    - Người dùng cần cả tiếng Việt và tiếng Trung phồn thể.
+  en:
+    - The org tree lives in the BPM system (SQL Server) and changes constantly; evaluation data must live in Oracle.
+    - Historical records must stay correct after transfers, promotions or manager changes.
+    - Mandated infrastructure is Apache + PHP 7.4 on Windows Server, with no Node.js runtime in production.
+    - Users need both Vietnamese and Traditional Chinese.
+  zh:
+    - "組織樹存放在 BPM 系統（SQL Server）且不斷變動；考核資料則必須存放在 Oracle。"
+    - "人員調動、晉升或更換主管後，歷史紀錄仍須保持正確。"
+    - "指定的基礎架構為 Windows Server 上的 Apache + PHP 7.4，正式環境沒有 Node.js。"
+    - "使用者同時需要越南文與繁體中文。"
+solution:
+  vi:
+    - Next.js 14 build ra file tĩnh (static export) phục vụ thẳng qua Apache; nghiệp vụ chạy qua PHP REST API (PSR-4) cùng origin.
+    - Đăng nhập một cổng bằng tài khoản BPM, đồng bộ hồ sơ just-in-time; tài khoản bị vô hiệu trên BPM thì phiên bị thu hồi ngay.
+    - Lưu "ảnh chụp" thông tin nhân sự tại thời điểm đánh giá để bảo toàn lịch sử.
+    - Vòng đời phản hồi - yêu cầu cải thiện - trình lại - đóng phiên; thống kê theo người, so sánh tới 4 khoảng thời gian, xuất Excel.
+    - Thông báo real-time qua Server-Sent Events và hàng đợi email outbox chạy nền để không làm chậm request.
+    - Ghi lại các quyết định kiến trúc bằng ADR; kiểm thử API bằng PHPUnit.
+  en:
+    - Next.js 14 static export served directly by Apache; business logic in a same-origin PHP REST API (PSR-4).
+    - Single sign-on with BPM accounts and just-in-time profile sync; disabling a user in BPM revokes their session immediately.
+    - Personnel snapshots taken at evaluation time keep history accurate.
+    - Response → return-for-improvement → resubmission → finalisation lifecycle; per-person statistics, comparison across up to 4 periods, Excel export.
+    - Real-time notifications over Server-Sent Events plus a background email outbox queue so requests stay fast.
+    - Architecture decisions recorded as ADRs; API covered by PHPUnit tests.
+  zh:
+    - "Next.js 14 靜態匯出，由 Apache 直接提供；商業邏輯放在同源的 PHP REST API（PSR-4）。"
+    - "以 BPM 帳號單一登入並即時同步個人資料；在 BPM 停用帳號後，工作階段立即失效。"
+    - "在評核當下保存人員快照，確保歷史資料正確。"
+    - "回覆 → 退回改善 → 重新提交 → 結案的完整流程；個人統計、最多 4 個期間比較、匯出 Excel。"
+    - "以 Server-Sent Events 即時通知，搭配背景郵件佇列，讓請求保持快速。"
+    - "架構決策以 ADR 記錄；API 以 PHPUnit 測試涵蓋。"
+results:
+  vi:
+    - Triển khai nội bộ trên hạ tầng sẵn có, không cần thêm máy chủ Node.js.
+    - Dự án lớn nhất trong năm, hơn 400 commit, có bộ test tự động và tài liệu kiến trúc đầy đủ.
+  en:
+    - Deployed on existing infrastructure, with no additional Node.js server.
+    - Largest project of the year — 400+ commits, an automated test suite and full architecture docs.
+  zh:
+    - "部署在既有基礎架構上，無需額外的 Node.js 伺服器。"
+    - "年度最大的專案 — 400 多次提交、自動化測試與完整的架構文件。"
+highlights:
+  - value: "400+"
+    label: { vi: commit, en: commits, zh: "次提交" }
+  - value: "2"
+    label: { vi: ngôn ngữ giao diện, en: UI languages, zh: "介面語言" }
+  - value: "4"
+    label: { vi: khoảng so sánh, en: comparable periods, zh: "可比較期間" }
+architecture:
+  - layer: { vi: Trình duyệt, en: Browser, zh: "瀏覽器" }
+    nodes: [Next.js static export, SSE client]
+  - layer: { vi: Máy chủ, en: Server, zh: "伺服器" }
+    nodes: [Apache 2.4, PHP REST API, Email outbox worker, SSE hub]
+  - layer: { vi: Dữ liệu, en: Data, zh: "資料" }
+    nodes: [Oracle (evaluations), SQL Server (BPM org tree)]

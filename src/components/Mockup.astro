@@ -1,0 +1,119 @@
+---
+// Illustrative mockups rendered from fake, deterministic data. No real screenshots.
+interface Props { kind: 'kpi' | 'spc' | 'app' | 'flow' | 'web' | 'chat' | 'solar'; note: string; compact?: boolean; lang?: 'vi' | 'en' | 'zh' }
+const { kind, note, compact = false, lang = 'vi' } = Astro.props;
+const evals = lang === 'zh'
+  ? [['OK', '報告如期完成', '已結案'], ['NG', '缺少交班紀錄', '待回覆'], ['OK', '流程改善提案', '已結案'], ['NG', '逾期回覆客戶', '重新提交']]
+  : lang === 'vi'
+  ? [['OK', 'Hoàn thành báo cáo đúng hạn', 'Đã đóng'], ['NG', 'Thiếu biên bản bàn giao ca', 'Chờ phản hồi'], ['OK', 'Đề xuất cải tiến quy trình', 'Đã đóng'], ['NG', 'Trễ hạn phản hồi khách hàng', 'Trình lại']]
+  : [['OK', 'Report delivered on time', 'Closed'], ['NG', 'Missing shift handover note', 'Awaiting reply'], ['OK', 'Process improvement proposal', 'Closed'], ['NG', 'Late reply to customer', 'Resubmitted']];
+
+let seed = kind.length * 97;
+const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+const lines = ['L-01', 'L-02', 'L-03', 'L-04', 'L-05', 'L-06'];
+const rows = lines.map((l) => { const ng = +(rnd() * 13).toFixed(1); return { l, pass: 400 + Math.round(rnd() * 500), ng }; });
+const spc = Array.from({ length: 28 }, (_, i) => 12.6 + Math.sin(i / 2.3) * 0.08 + (rnd() - 0.5) * 0.12 + (i === 19 ? 0.22 : 0));
+const chat = lang === 'zh'
+  ? { q: '員工證遺失要如何申請補發？', route: '路由 → 人資', a: '填寫補發申請表，由部門主管簽核後交給人資部門。新證於 2 個工作天後發放。', src: '來源：員工證管理規定 · 第 3 節', deny: '您沒有權限查看會計部門的文件。' }
+  : lang === 'vi'
+  ? { q: 'Quy trình xin cấp lại thẻ nhân viên thế nào?', route: 'Định tuyến → Nhân sự', a: 'Điền biểu mẫu cấp lại thẻ, trưởng bộ phận ký, nộp về phòng Nhân sự. Thẻ mới có sau 2 ngày làm việc.', src: 'Nguồn: Quy định thẻ nhân viên · mục 3', deny: 'Bạn không có quyền xem tài liệu của bộ phận Kế toán.' }
+  : { q: 'How do I get my staff card reissued?', route: 'Routed → HR', a: 'Fill in the reissue form, have your department head sign it and hand it to HR. The new card is ready in 2 working days.', src: 'Source: Staff card policy · section 3', deny: 'You do not have access to Accounting documents.' };
+const days = [[62, 38], [71, 29], [48, 52], [80, 20], [76, 24], [35, 65], [68, 32]];
+const title = { web: 'https://intranet/evaluations', chat: 'https://intranet/assistant', solar: 'https://intranet/solar' }[kind as string] ?? 'TV • SHIFT A';
+const y = (v: number) => 110 - ((v - 12.3) / 0.6) * 100;
+const path = spc.map((v, i) => `${i ? 'L' : 'M'}${10 + i * 13},${y(v).toFixed(1)}`).join(' ');
+---
+<figure class:list={['overflow-hidden rounded-lg border border-line bg-panel', compact ? 'text-[10px]' : 'text-xs']}>
+  <div class="flex items-center gap-1.5 border-b border-line px-3 py-2">
+    <span class="h-2 w-2 rounded-full bg-ng/70"></span><span class="h-2 w-2 rounded-full bg-accent/70"></span><span class="h-2 w-2 rounded-full bg-ok/70"></span>
+    <span class="ml-2 font-mono text-muted">{title}</span>
+  </div>
+  <div class="p-3 font-mono">
+    {kind === 'kpi' && (
+      <div>
+        <div class="mb-3 grid grid-cols-4 gap-2">
+          {[['OUTPUT', '4,812'], ['PASS', '4,655'], ['NG', '157'], ['NG %', '3.3']].map(([k, v], i) => (
+            <div class="rounded border border-line p-2"><div class="text-muted">{k}</div><div class:list={['text-lg font-semibold', i === 2 ? 'text-ng' : i === 1 ? 'text-ok' : 'text-ink']}>{v}</div></div>
+          ))}
+        </div>
+        <table class="w-full">
+          <tbody>{rows.slice(0, compact ? 4 : 6).map((r) => (
+            <tr class="border-t border-line"><td class="py-1">{r.l}</td><td class="text-right">{r.pass}</td>
+              <td class="w-1/2 pl-3"><div class="h-2 rounded bg-line"><div class:list={['h-2 rounded', r.ng > 10 ? 'bg-ng' : 'bg-ok']} style={`width:${Math.min(100, r.ng * 7)}%`}></div></div></td>
+              <td class:list={['text-right', r.ng > 10 && 'text-ng']}>{r.ng}%</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+    )}
+    {kind === 'spc' && (
+      <svg viewBox="0 0 370 120" class="w-full">
+        {[[12.42, 'LCL'], [12.6, 'CL'], [12.78, 'UCL']].map(([v, l]) => (
+          <g><line x1="10" x2="362" y1={y(v as number)} y2={y(v as number)} stroke="var(--muted)" stroke-dasharray={l === 'CL' ? '0' : '4 4'} opacity=".6" /><text x="364" y={y(v as number) + 3} fill="var(--muted)" font-size="8" text-anchor="end" dy="-4">{l}</text></g>
+        ))}
+        <path d={path} fill="none" stroke="var(--accent)" stroke-width="1.6" />
+        {spc.map((v, i) => <circle cx={10 + i * 13} cy={y(v)} r="2.4" fill={v > 12.78 || v < 12.42 ? 'var(--ng)' : 'var(--ok)'} />)}
+      </svg>
+    )}
+    {kind === 'app' && (
+      <div class="grid grid-cols-3 gap-3">
+        <div class="col-span-1 space-y-2">
+          <div class="rounded border border-line p-2"><div class="text-muted">SCAN</div><div class="truncate text-accent">LC-240117-000318</div></div>
+          <div class="rounded border border-line p-2"><div class="text-muted">IR (mΩ)</div><div class="text-lg">0.82</div></div>
+          <div class="rounded border border-line p-2"><div class="text-muted">OCV (V)</div><div class="text-lg">3.297</div></div>
+          <div class="rounded bg-ok/15 p-2 text-center font-semibold text-ok">GRADE A</div>
+        </div>
+        <table class="col-span-2 w-full self-start">
+          <thead class="text-muted"><tr><td>#</td><td>IR</td><td>OCV</td><td class="text-right">GR</td></tr></thead>
+          <tbody>{rows.map((r, i) => (
+            <tr class="border-t border-line"><td class="py-1">{310 + i}</td><td>{(0.78 + r.ng / 100).toFixed(2)}</td><td>{(3.29 + r.ng / 1000).toFixed(3)}</td><td class:list={['text-right', r.ng > 10 ? 'text-ng' : 'text-ok']}>{r.ng > 10 ? 'C' : r.ng > 6 ? 'B' : 'A'}</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+    )}
+    {kind === 'flow' && (
+      <div class="flex items-center justify-between gap-1 overflow-x-auto">
+        {['A01', 'A02', 'A03', 'A05', 'PACK'].map((st, i) => (
+          <>
+            <div class="flex-1 rounded border border-line p-2 text-center"><div class="text-muted">{st}</div><div class:list={['text-base font-semibold', i === 2 && 'text-accent']}>{[1240, 1236, 1219, 1201, 1188][i]}</div>{i === 2 && <div class="text-ng">E13 ×2</div>}</div>
+            {i < 4 && <span class="text-accent">→</span>}
+          </>
+        ))}
+      </div>
+    )}
+    {kind === 'chat' && (
+      <div class="space-y-2 font-sans">
+        <div class="ml-auto w-fit max-w-[80%] rounded-lg bg-accent/15 px-3 py-1.5">{chat.q}</div>
+        <div class="w-fit rounded border border-line px-2 py-0.5 font-mono text-accent">⇢ {chat.route}</div>
+        <div class="max-w-[88%] rounded-lg border border-line px-3 py-1.5">{chat.a}<div class="mt-1 font-mono text-muted">{chat.src}</div></div>
+        {!compact && <div class="max-w-[88%] rounded-lg border border-ng/40 px-3 py-1.5 text-ng">🔒 {chat.deny}</div>}
+      </div>
+    )}
+    {kind === 'solar' && (
+      <div>
+        <div class="mb-3 grid grid-cols-3 gap-2">
+          {[['kWh', '18,420', 'text-accent'], ['CO₂ ↓ (t)', '12.6', 'text-ok'], ['PAYBACK', '34%', 'text-ink']].map(([k, v, c]) => (
+            <div class="rounded border border-line p-2"><div class="text-muted">{k}</div><div class:list={['text-lg font-semibold', c]}>{v}</div></div>
+          ))}
+        </div>
+        <div class="flex h-20 items-end gap-2">
+          {days.map(([sun, grid]) => (
+            <div class="flex h-full flex-1 flex-col justify-end gap-px"><div class="rounded-t bg-accent" style={`height:${sun}%`}></div><div class="bg-line" style={`height:${grid * 0.4}%`}></div></div>
+          ))}
+        </div>
+        <div class="mt-2 flex gap-4 text-muted"><span><i class="mr-1 inline-block h-2 w-2 bg-accent"></i>Solar</span><span><i class="mr-1 inline-block h-2 w-2 bg-line"></i>Grid</span></div>
+      </div>
+    )}
+    {kind === 'web' && (
+      <div class="space-y-2 font-sans">
+        {evals.slice(0, compact ? 3 : 4).map(([r, txt, st]) => (
+          <div class="flex items-center gap-3 rounded border border-line p-2">
+            <span class:list={['rounded px-1.5 py-0.5 font-mono font-semibold', r === 'OK' ? 'bg-ok/15 text-ok' : 'bg-ng/15 text-ng']}>{r}</span>
+            <span class="flex-1 truncate">{txt}</span>
+            <span class="font-mono text-muted">{st}</span>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+  {!compact && <figcaption class="border-t border-line px-3 py-1.5 label">{note}</figcaption>}
+</figure>

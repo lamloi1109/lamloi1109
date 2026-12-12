@@ -1,0 +1,74 @@
+order: 7
+code: SOLAR
+year: "2026"
+role: solo
+mockup: solar
+stack: [PHP 7.4, Apache, JavaScript, SQL]
+tags: [Web, PHP, Dashboard, ESG]
+title:
+  vi: Website giám sát điện năng lượng mặt trời
+  en: Solar power monitoring website
+  zh: "太陽能發電監控網站"
+summary:
+  vi: Dashboard web theo dõi sản lượng điện mặt trời của các xưởng - so sánh với điện lưới, tiền tiết kiệm, lượng CO₂ giảm và tiến độ thu hồi vốn.
+  en: Web dashboard tracking solar generation across workshops - compared with grid power, money saved, CO₂ avoided and capital payback progress.
+  zh: "網頁看板追蹤各廠區的太陽能發電量 — 與市電比較、節省金額、減少的 CO₂ 以及投資回收進度。"
+roleDetail:
+  vi: Tự phát triển toàn bộ frontend và backend theo bản thiết kế giao diện của một đồng nghiệp; triển khai lên máy chủ chính thức.
+  en: Built the entire frontend and backend myself from a colleague's UI design; deployed to the production server.
+  zh: "依同事的介面設計，獨立完成全部前端與後端開發，並部署到正式伺服器。"
+context:
+  vi: Nhà máy lắp điện mặt trời trên mái nhiều xưởng. Ban lãnh đạo muốn nhìn nhanh hiệu quả đầu tư thay vì chờ báo cáo định kỳ.
+  en: The plant installed rooftop solar on several workshops. Management wanted to see the return on investment at a glance rather than wait for periodic reports.
+  zh: "工廠在多個廠區的屋頂安裝太陽能。管理層希望隨時看到投資效益，而不是等待定期報表。"
+problem:
+  vi:
+    - Số liệu phải khớp với báo cáo BI và dữ liệu khấu hao trên ERP.
+    - Truy vấn không được làm nghẽn máy chủ dữ liệu.
+    - Người xem gồm cả quản lý Việt Nam và Đài Loan.
+  en:
+    - Figures must reconcile with BI reports and ERP depreciation data.
+    - Queries must not choke the database server.
+    - Viewers include both Vietnamese and Taiwanese managers.
+  zh:
+    - "數據必須與 BI 報表及 ERP 折舊資料一致。"
+    - "查詢不能拖垮資料庫伺服器。"
+    - "使用者包含越南與台灣的主管。"
+solution:
+  vi:
+    - KPI tổng quan - sản lượng, tiền tiết kiệm, CO₂ giảm; biểu đồ 7 ngày gần nhất điện mặt trời so với điện lưới.
+    - Tiến độ thu hồi vốn và khấu hao lấy từ ERP; đối soát sản lượng mặt trời với điện lưới theo kWh.
+    - Lọc theo nhà máy → xưởng → khu vực và theo ngày/tháng; tổng hợp sẵn theo tháng để giảm tải truy vấn.
+    - Song ngữ Việt - Hoa, giao diện sáng/tối, trang cấu hình có đăng nhập để chuyển kết nối test/production.
+  en:
+    - Overview KPIs - generation, savings, CO₂ avoided; a 7-day chart of solar versus grid power.
+    - Payback and depreciation progress from the ERP; solar-versus-grid reconciliation in kWh.
+    - Filters by plant → workshop → area and by day/month; monthly pre-aggregation to keep query load low.
+    - Vietnamese/Chinese UI, light/dark themes, and a login-protected settings page to switch test/production connections.
+  zh:
+    - "總覽 KPI — 發電量、節省金額、減少的 CO₂；7 天的太陽能與市電比較圖。"
+    - "從 ERP 取得回收與折舊進度；太陽能與市電的 kWh 對照。"
+    - "依 工廠 → 廠區 → 區域 以及 日／月 篩選；每月預先彙總以降低查詢負載。"
+    - "越南文／中文介面、亮色／暗色主題，以及需登入的設定頁可切換測試／正式連線。"
+results:
+  vi:
+    - Đã triển khai chính thức, số liệu khớp với báo cáo BI sau khi đối soát.
+    - Mở rộng thêm xưởng mới bằng cấu hình.
+  en:
+    - Live in production, with figures reconciled against the BI reports.
+    - New workshops added through configuration.
+  zh:
+    - "已正式上線，數據與 BI 報表核對一致。"
+    - "新增廠區只需透過設定。"
+highlights:
+  - value: "2"
+    label: { vi: ngôn ngữ giao diện, en: UI languages, zh: "介面語言" }
+  - value: "7"
+    label: { vi: ngày so sánh trên biểu đồ, en: days compared on chart, zh: "圖表比較天數" }
+architecture:
+  - layer: { vi: Nguồn, en: Sources, zh: "來源" }
+    nodes: [Solar generation data, Grid consumption data, ERP depreciation]
+  - layer: { vi: Máy chủ, en: Server, zh: "伺服器" }
+    nodes: [Database, Monthly aggregation, PHP API]
+  - layer: { vi: Trình duyệt, en: Browser, zh: "瀏覽器" }
+    nodes: [KPI cards, Charts, Filters]

@@ -1,0 +1,79 @@
+order: 4.5
+code: PLC-SPC
+year: "2025–2026"
+role: lead
+mockup: spc
+stack: [C#, WinForms, Modbus TCP, OPC DA, SQLite, MySQL, Oracle]
+tags: [Desktop, IoT, Hardware integration, SPC, Real-time]
+title:
+  vi: SPC cân acid - đọc trực tiếp PLC qua Modbus/OPC
+  en: Acid-fill weight SPC read straight from the PLC over Modbus/OPC
+  zh: "加酸秤重 SPC — 透過 Modbus/OPC 直接讀取 PLC"
+summary:
+  vi: Ứng dụng trạm đọc số đo cân acid từ PLC/HMI, vẽ biểu đồ kiểm soát và tính Cpk theo ca ngay tại chuyền, lưu cục bộ rồi đồng bộ về máy chủ khi có mạng.
+  en: Station app that reads acid-fill weights from the PLC/HMI, plots control charts and computes Cpk per shift at the line, storing locally and syncing to the server when the network is up.
+  zh: "站別程式從 PLC/HMI 讀取加酸秤重數值，在產線上即時繪製管制圖並依班別計算 Cpk，先存本地，有網路時再同步到伺服器。"
+roleDetail:
+  vi: Người phát triển chính — lớp giao tiếp PLC, lưu trữ và đồng bộ, biểu đồ SPC, xuất báo cáo và xử lý các lỗi ổn định khi chạy tại xưởng.
+  en: Lead developer — PLC communication layer, storage and sync, SPC charts, report export and the stability fixes found on the shop floor.
+  zh: "主要開發者 — PLC 通訊層、儲存與同步、SPC 圖表、報表匯出，以及現場運行時發現的穩定性問題修正。"
+context:
+  vi: Công đoạn châm acid cần kiểm soát khối lượng theo SPC. Số đo nằm trong PLC và màn hình HMI của máy, trước đó không được lưu lại theo từng bình và từng ca.
+  en: The acid-filling step needs its fill weight under SPC. Readings lived inside the machine's PLC and HMI and were not kept per battery and per shift.
+  zh: "加酸工序需要以 SPC 管控重量。量測值原本只存在機台的 PLC 與 HMI 中，未依每顆電池、每個班別保存。"
+problem:
+  vi:
+    - Mỗi máy dùng một kiểu kết nối khác nhau (Modbus TCP, OPC DA, HMI server).
+    - Máy tính trạm cấu hình yếu, mạng xưởng chập chờn - ứng dụng không được treo hay mất số đo.
+    - Chuyển ca phải chốt số liệu đúng thời điểm, không lẫn giữa hai ca.
+  en:
+    - Each machine speaks a different protocol (Modbus TCP, OPC DA, HMI server).
+    - Station PCs are low-spec and the shop-floor network is flaky - the app must neither hang nor lose readings.
+    - Shift changeover has to close the figures at the right moment, without mixing two shifts.
+  zh:
+    - "每台機器的連線方式不同（Modbus TCP、OPC DA、HMI 伺服器）。"
+    - "站別電腦規格低、現場網路不穩 — 程式不能當機，也不能遺失量測值。"
+    - "換班時必須在正確時間點結算數據，不可混入另一班。"
+solution:
+  vi:
+    - Lớp giao tiếp trừu tượng (interface) cho Modbus và OPC, có client giả lập để phát triển và kiểm thử không cần máy thật.
+    - Ghi vào SQLite cục bộ rồi đồng bộ nền lên máy chủ; mất mạng thì chạy tiếp và đồng bộ lại sau.
+    - Biểu đồ kiểm soát với các luật phát hiện bất thường (vượt giới hạn, chuỗi điểm lệch một phía đường tâm), tính lại Cpk theo ca.
+    - Bộ điều phối chuyển ca gom logic phát hiện đổi ca về một chỗ để tránh race condition.
+    - Tự xuất Excel theo lịch; tên chuyền tự đồng bộ từ ERP theo địa chỉ máy trạm.
+  en:
+    - A communication abstraction over Modbus and OPC, with a fake client so development and tests need no real machine.
+    - Writes go to local SQLite and sync to the server in the background; offline operation continues and catches up later.
+    - Control charts with anomaly rules (limit exceeded, runs on one side of the centre line) and per-shift Cpk recalculation.
+    - A shift-change coordinator that centralises changeover detection to remove race conditions.
+    - Scheduled Excel export; line names sync from the ERP by station address.
+  zh:
+    - "以介面抽象化 Modbus 與 OPC 通訊，並提供模擬用戶端，開發與測試不需要實機。"
+    - "先寫入本地 SQLite，再於背景同步到伺服器；斷線時持續運作，之後補傳。"
+    - "管制圖搭配異常判定規則（超出界限、連續點落在中心線同一側），並依班別重新計算 Cpk。"
+    - "換班協調器將換班偵測邏輯集中一處，避免競爭條件。"
+    - "依排程自動匯出 Excel；產線名稱依工作站位址自動從 ERP 同步。"
+results:
+  vi:
+    - Đang chạy tại chuyền, số đo được lưu theo từng bình và từng ca thay cho việc chỉ xem trên màn hình máy.
+    - Xử lý dứt các lỗi vận hành thực tế - khoá SQLite, treo khi mất kết nối máy chủ, tiến trình không thoát trên máy yếu.
+  en:
+    - Running on the line; readings are kept per battery and per shift instead of only being visible on the machine screen.
+    - Real operational faults resolved - SQLite locking, hangs when the server is unreachable, processes that would not exit on weak PCs.
+  zh:
+    - "已在產線運行，量測值依每顆電池、每個班別保存，不再只能在機台畫面上查看。"
+    - "解決實際運行的問題 — SQLite 鎖定、伺服器無法連線時卡住、低規格電腦上程序無法結束。"
+highlights:
+  - value: "2"
+    label: { vi: giao thức PLC, en: PLC protocols, zh: "種 PLC 通訊協定" }
+  - value: Offline
+    label: { vi: vẫn ghi nhận, en: keeps recording, zh: "仍持續記錄" }
+architecture:
+  - layer: { vi: Máy châm acid, en: Acid-filling machine, zh: "加酸機" }
+    nodes: [PLC, HMI]
+  - layer: { vi: Giao tiếp, en: Communication, zh: "通訊" }
+    nodes: [Modbus TCP client, OPC DA client]
+  - layer: { vi: App trạm, en: Station app, zh: "站別程式" }
+    nodes: [SPC charts & rules, SQLite, Shift coordinator]
+  - layer: { vi: Máy chủ, en: Server, zh: "伺服器" }
+    nodes: [Sync service, MySQL / Oracle, Excel reports]

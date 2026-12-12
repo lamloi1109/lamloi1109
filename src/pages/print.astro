@@ -1,0 +1,49 @@
+---
+// Light, print-only CV summary. Exported to public/portfolio.pdf by `npm run pdf`.
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import { groups } from '../data/groups';
+import { getProjects, getSkills } from '../i18n/data';
+import { asset, t } from '../i18n/ui';
+
+const lang = 'vi' as const;
+const s = t(lang);
+const projects = await getProjects();
+const skills = (await getSkills()).slice(0, 24);
+const site = 'lamloi1109.github.io/lamloi1109';
+---
+<!doctype html>
+<html lang={lang} class="light">
+  <head><meta charset="utf-8" /><title>{profile.name} — Portfolio</title><meta name="robots" content="noindex" /><link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    <style>@page { size: A4; margin: 9mm 13mm; } html, body { background: #fff !important; } body { font-size: 10px; } .avoid { break-inside: avoid; }</style>
+  </head>
+  <body class="bg-white text-ink">
+    <header class="flex items-end justify-between border-b-2 border-accent pb-3">
+      <div><h1 class="text-3xl font-semibold">{profile.name}</h1><p class="font-mono text-sm text-accent">{profile.title[lang]}</p></div>
+      <div class="text-right font-mono text-[10px] leading-5 text-muted"><div>{profile.email}</div><div>{profile.github.replace('https://', '')}</div><div>{profile.linkedin.replace(/^https?:\/\/(www\.)?/, '')}</div><div>{site}</div></div>
+    </header>
+    <p class="mt-3 text-[11.5px]">{profile.tagline[lang]} <span class="text-muted">({profile.years} {s.years})</span></p>
+
+    <h2 class="label mt-3 mb-1.5 !text-accent">{s.featured}</h2>
+    <div class="grid grid-cols-2 gap-x-6 gap-y-2">
+      {projects.map((p) => (
+        <div class="avoid border-l-2 border-line pl-3">
+          <div class="font-mono text-[9px] text-muted">{p.data.code} · {p.data.year} · {s.roles[p.data.role]}</div>
+          <h3 class="text-[12px] font-semibold">{p.data.title[lang]}</h3>
+          <p class="mt-0.5">{p.data.summary[lang]}</p>
+          <p class="mt-1 font-mono text-[9px] text-muted">{p.data.stack.join(' · ')}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="label mt-3 mb-1.5 !text-accent">{s.groups}</h2>
+    <div class="grid grid-cols-2 gap-x-6 gap-y-2">
+      {groups.map((g) => <div class="avoid"><h3 class="font-semibold">{g.title[lang]}</h3><p>{g.summary[lang]}</p></div>)}
+    </div>
+
+    <h2 class="label mt-3 mb-1.5 !text-accent">{s.skills}</h2>
+    <p class="font-mono text-[10px]">{skills.map(([n]) => n).join(' · ')}</p>
+
+    <p class="mt-3 border-t border-line pt-2 text-[9px] text-muted">{s.privacy} · {site}</p>
+  </body>
+</html>

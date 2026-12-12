@@ -1,57 +1,69 @@
 ## Hi, I'm Phuoc Loi 👋
 
-**Software developer building AI-augmented systems for industrial manufacturing.**
+**Full-stack & ERP Developer — Manufacturing Systems** *(3+ years)*
 
-🏭 Based in Vietnam, working at a battery manufacturing company — one foot in legacy enterprise systems (Genero 4GL, TIPTOP ERP), the other in modern AI infrastructure.
+🏭 Based in Vietnam, working at a battery manufacturing company — one foot in legacy enterprise systems (Genero 4GL, TIPTOP ERP), the other in shop-floor automation & self-hosted AI infrastructure.
 
-🎯 Transitioning toward AI / LLM Engineering roles.
+🌐 **Portfolio (VI / EN / 繁中):** [lamloi1109.github.io/lamloi1109](https://lamloi1109.github.io/lamloi1109/) · 📄 **CV / Summary PDF (1-page A4):** [portfolio.pdf](https://lamloi1109.github.io/lamloi1109/portfolio.pdf)
 
 ---
 
-### What I work on
+### Featured systems
 
-I'm the kind of developer who shows up at a manufacturing company and ends up building things nobody asked for — because the legacy stack hides problems worth solving.
+- **AI-RAG** — Department-scoped internal AI knowledge assistant running 100% on-premise (`vLLM`, `LightRAG`, `Open WebUI`, `MinIO`, `Pentaho`).
+- **OEE-RT** — Event-driven real-time OEE dashboard (`Oracle CQN`, `PL/SQL`, `WinForms`, `SunnyUI`) replacing heavy polling with push notifications.
+- **QR-TRACE** — Plant-wide QR traceability pipeline (`WinForms`, `PHP`, `MySQL`, `Pentaho ETL`, `Oracle`, `Crystal Reports`).
+- **DCH-SPC & PLC-SPC** — Real-time discharge & acid-fill SPC stations reading directly from machines/PLCs (`Modbus TCP`, `OPC DA`, `SQLite`, `C#`).
+- **LI-TRACE** — Lithium cell traceability with automated `Serial/RS-232` IR/OCV grading synced across 7 scan stations on ERP.
+- **HR-EVAL, TV-DASH & SOLAR** — Internal HR evaluation workflow (`Next.js 14`, `PHP`), shared plant TV dashboard, and solar monitoring web app.
 
-Recent work has spanned:
-
-- **Self-hosted AI infrastructure** — designed and deployed an internal AI server stack (vLLM serving Qwen models, LightRAG for retrieval, LangGraph for orchestration, Docling for document parsing, Qdrant + Redis + MinIO for storage). Demoed to international stakeholders.
-- **Event-driven monitoring** — redesigned an environmental monitoring system from folder-polling into an event-driven architecture using Windows File Watcher API + WebSockets. Latency dropped from minutes to milliseconds.
-- **Production floor QR tracking** — built a QR-based production tracking app deployed on the factory floor.
-- **Industrial device integration** — replaced a paid third-party tool by reverse-engineering the underlying device protocol.
-- **The decade-old Excel problem** — solved a long-standing email automation issue by switching from HTML to XML format (insight borrowed from an old Ruby blog post).
-
-Most of this work lives inside private company repositories. The public projects here are smaller learning exercises and side experiments.
+*(Company names, internal IPs, source code, and production data are anonymized across all public descriptions and mockups.)*
 
 ---
 
 ### Tech stack
 
-**AI / ML stack:** vLLM · LangGraph · LightRAG · Docling · OpenWebUI · Qdrant
-**Languages:** Python · JavaScript / Node.js · Genero 4GL
-**Infrastructure:** Docker · Redis · MinIO · WebSockets · SQL (MySQL, Oracle)
-**Enterprise / Legacy:** TIPTOP ERP · WinForms
-
----
-
-### Currently learning
-
-- **AWS** — moving toward cloud-native AI deployment patterns
-- **LangGraph** — going deeper on agentic workflows
-- **Agent-first IDEs** — exploring Google Antigravity and Claude Code as production workflow tools
-
----
-
-### What I'm building next (publicly)
-
-- An MCP server example that bridges LightRAG with Claude Code
-- A LangGraph agent showcase project
-- Short technical writeups on architectural decisions from real production systems (anonymized)
+- **Enterprise & Data:** `Genero 4GL` · `TIPTOP ERP` · `Oracle` · `PL/SQL` · `MySQL` · `SQL Server` · `Pentaho ETL` · `Crystal Reports`
+- **Shop-floor & Desktop:** `C#` · `VB.NET` · `WinForms` · `SQLite` · `Modbus TCP` · `OPC DA` · `Serial/RS-232` · `Android`
+- **Web & AI:** `Next.js` · `React` · `TypeScript` · `PHP` · `Python` · `LightRAG` · `vLLM` · `Docker` · `Astro` · `Tailwind CSS`
 
 ---
 
 ### Connect
 
-💼 [LinkedIn](https://www.linkedin.com/in/phuoc-loi-lam-ab105b3b7/)
-🌏 Vietnam · UTC+7 · Bilingual (Vietnamese / English)
+- 💼 [LinkedIn](https://www.linkedin.com/in/phuoc-loi-lam-ab105b3b7/)
+- ✉️ [lamloi12a1@gmail.com](mailto:lamloi12a1@gmail.com)
+- 🌏 Vietnam · UTC+7 · Vietnamese / English / 繁體中文
 
 ---
+
+<details>
+<summary><strong>Portfolio source documentation (Astro + Tailwind, VI/EN/ZH, 1-page PDF & CI)</strong></summary>
+
+Static portfolio built with Astro + Tailwind CSS, supporting 3 languages (**VI** default `/` · **EN** `/en/` · **ZH-Hant-TW** `/zh/`), deployed to GitHub Pages under base path `/lamloi1109`.
+
+#### Commands
+```bash
+npm install
+npm run dev        # http://localhost:4321/lamloi1109/
+npm run build      # → dist/
+npm run pdf        # after build → public/portfolio.pdf (1-page A4 VI from /print/; uses installed Edge/Chrome, override via BROWSER_CHANNEL or CHROME_PATH)
+npm test           # build + smoke checks (routes/i18n/links/anonymization/strict placeholders), Playwright E2E UI tests, and 1-page A4 PDF verification
+```
+`public/portfolio.pdf` is committed in the repo; run `npm run build` then `npm run pdf` and commit again whenever content changes.
+
+#### Content structure
+- Personal profile: `src/data/profile.ts` (`vi` / `en` / `zh`).
+- Featured projects (`9`): `src/content/projects/*.yaml` — every localized field and architecture layer requires `vi`, `en`, and `zh` (schema in `src/content.config.ts`).
+- Other work areas (`5` groups): `src/data/groups.ts` (`vi` / `en` / `zh`).
+- Static UI strings & base URL helpers: `src/i18n/ui.ts`.
+- Auto-aggregated skills from project `tags` + `stack` and group `tags`: `src/i18n/data.ts`.
+- 1-page A4 Vietnamese print summary: `src/pages/print.astro` → exported by `scripts/export-pdf.mjs`.
+
+#### CI / Deploy (GitHub Pages)
+`.github/workflows/deploy.yml` runs `npm ci`, `npm run build`, and `npm test` as a release gate before uploading `dist/` to GitHub Pages.
+
+#### Anonymization rules
+Never commit company/customer names, internal IPs, internal table names/change markers, workstation paths, or real screenshots/data. Mockups in `src/components/Mockup.astro` use deterministic fake data.
+
+</details>
