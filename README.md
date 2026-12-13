@@ -34,7 +34,7 @@
 
 - 💼 [LinkedIn](https://www.linkedin.com/in/phuoc-loi-lam-ab105b3b7/)
 - ✉️ [lamloi12a1@gmail.com](mailto:lamloi12a1@gmail.com)
-- 🌏 Vietnam · UTC+7 · Vietnamese (native) · English (basic) · Chinese (studying for HSK 2)
+- 🌏 Vietnam · UTC+7 · Vietnamese (native) · English (basic, reads technical docs) · Chinese (studying for HSK 2)
 
 ---
 
