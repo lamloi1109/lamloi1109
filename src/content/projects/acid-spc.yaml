@@ -1,10 +1,10 @@
-order: 4.5
+order: 6
 code: PLC-SPC
 year: "2025–2026"
 role: lead
 mockup: spc
 stack: [C#, WinForms, Modbus TCP, OPC DA, SQLite, MySQL, Oracle]
-tags: [Desktop, IoT, Hardware integration, SPC, Real-time]
+tags: [MES, Desktop, IoT, Hardware integration, SPC, Real-time]
 title:
   vi: SPC cân acid - đọc trực tiếp PLC qua Modbus/OPC
   en: Acid-fill weight SPC read straight from the PLC over Modbus/OPC

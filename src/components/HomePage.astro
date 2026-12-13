@@ -11,7 +11,10 @@ const { lang } = Astro.props;
 const s = t(lang);
 const projects = await getProjects();
 const skills = await getSkills();
-const filters = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
+// Curated filter list for ERP/MES readers; only tags used by at least one project are shown.
+const FILTERS = ['ERP', 'MES', 'Oracle', 'PL/SQL', 'Traceability', 'SPC', 'Real-time', 'Hardware integration', 'Web', 'AI'];
+const used = new Set(projects.flatMap((p) => p.data.tags));
+const filters = FILTERS.filter((f) => used.has(f));
 ---
 <Base lang={lang} title={`${profile.name} — ${profile.title[lang]}`} description={profile.tagline[lang]} altPath="/">
   <section class="relative py-20 sm:py-28">
@@ -65,9 +68,9 @@ const filters = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
     <h2 class="text-2xl font-semibold"><span class="font-mono text-accent">03 /</span> {s.skills}</h2>
     <p class="mt-2 text-sm text-muted">{s.skillsNote}</p>
     <div class="mt-6 flex flex-wrap gap-2">
-      {skills.map(([name, n]) => (
+      {skills.map(([name]) => (
         <span class="flex items-center overflow-hidden rounded border border-line font-mono text-sm">
-          <span class="px-2 py-1">{name}</span><span class="border-l border-line bg-panel px-2 py-1 text-accent">{n}</span>
+          <span class="px-2 py-1">{name}</span>
         </span>
       ))}
     </div>

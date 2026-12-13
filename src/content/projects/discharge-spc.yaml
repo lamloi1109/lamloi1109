@@ -1,10 +1,10 @@
-order: 4
+order: 5
 code: DCH-SPC
 year: "2026"
 role: solo
 mockup: spc
 stack: [C#, .NET 4.6, Entity Framework 6, SQLite, PHP, Oracle 10g, PL/SQL]
-tags: [Desktop, IoT, PHP, Oracle, SPC, Real-time]
+tags: [MES, Desktop, IoT, PHP, Oracle, SPC, Real-time, PL/SQL]
 title:
   vi: Giám sát SPC xả điện real-time phục vụ audit khách hàng
   en: Real-time discharge SPC monitoring for a customer audit

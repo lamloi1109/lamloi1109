@@ -4,25 +4,6 @@ export interface Group { id: string; title: L; summary: L; items: L[]; tags: str
 
 export const groups: Group[] = [
   {
-    id: 'erp',
-    title: { vi: 'Tùy biến TIPTOP ERP', en: 'TIPTOP ERP customisation', zh: 'TIPTOP ERP 客製開發' },
-    summary: {
-      vi: 'Hơn 90 chương trình và báo cáo Genero 4GL trên Oracle đã viết mới hoặc chỉnh sửa qua khoảng 120 yêu cầu thay đổi (2023-2026) cho các phòng nhân sự, kế hoạch, kế toán, thu mua, môi trường và kỹ thuật - kèm khoảng 30 bảng tùy biến, triển khai và phân quyền.',
-      en: 'More than 90 Genero 4GL programs and reports on Oracle written or modified across about 120 change requests (2023-2026) for HR, planning, accounting, purchasing, environment and engineering - with about 30 custom tables, deployment and permissions.', zh: '在 Oracle 上新增或修改超過 90 支 Genero 4GL 程式與報表，處理約 120 項變更需求（2023-2026），服務人資、生管、會計、採購、環保與工程等部門 — 另含約 30 張客製資料表、部署與權限設定。',
-    },
-    items: [
-      { vi: 'Số hoá biểu mẫu giấy đo hiệu suất chuyền (chuẩn hoá 3NF đầu-thân đơn)', en: 'Digitised paper line-efficiency forms (3NF header/detail)', zh: '將產線效率紙本表單數位化（3NF 單頭／單身）' },
-      { vi: 'Phiếu lĩnh vật tư & phân tích xuất kho theo loại vật tư', en: 'Material requisitions & issue analysis by item type', zh: '領料單與依物料類別的發料分析' },
-      { vi: 'Module giao dịch liên kết (transfer pricing)', en: 'Related-party transaction (transfer pricing) module', zh: '關係人交易（移轉訂價）模組' },
-      { vi: 'Ngân sách khấu hao, chi phí, nhiên liệu, trực ca đêm, suất ăn', en: 'Depreciation budget, costing, fuel, night-shift duty, meal ordering', zh: '折舊預算、成本、燃料、夜班值勤、訂餐' },
-      { vi: 'Lương & nhân sự - khoản thưởng trên bảng lương, tiền trực ca đêm, phân tích tăng ca', en: 'Payroll & HR - bonus items, night-duty pay, overtime analysis', zh: '薪資與人事 — 薪資單獎金項目、夜班值勤津貼、加班分析' },
-      { vi: 'Hệ thống quản lý kết quả phân tích nước của phòng môi trường', en: 'Water-analysis results management for the environment department', zh: '環保部門的水質分析結果管理系統' },
-      { vi: 'Thiết lập số ngày sản xuất đặc biệt cho lập lịch APS, cảnh báo vật liệu đặc biệt trên kế hoạch', en: 'Special production-day settings for APS scheduling, special-material alerts on the plan', zh: 'APS 排程的特殊生產天數設定、計畫上的特殊物料提醒' },
-      { vi: 'Cập nhật hàng loạt giờ công chuẩn từ Excel trong một transaction (Python + SQL*Loader)', en: 'Bulk update of standard labour hours from Excel in one transaction (Python + SQL*Loader)', zh: '在單一交易中由 Excel 批次更新標準工時（Python + SQL*Loader）' },
-    ],
-    tags: ['Genero 4GL', 'Oracle', 'ERP', 'Crystal Reports', 'Python'],
-  },
-  {
     id: 'esg',
     title: { vi: 'Năng lượng & tuân thủ EU', en: 'Energy & EU compliance', zh: '能源與歐盟法規遵循' },
     summary: {

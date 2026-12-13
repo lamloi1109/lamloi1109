@@ -1,0 +1,84 @@
+order: 1
+code: ERP-4GL
+year: "2023–2026"
+role: team
+mockup: erp
+stack: [Genero 4GL, TIPTOP ERP, Oracle, PL/SQL, Crystal Reports, Python, SQL*Loader]
+tags: [ERP, Oracle, PL/SQL, Database design, Reporting]
+title:
+  vi: Tùy biến TIPTOP ERP cho 6 phòng ban
+  en: TIPTOP ERP customisation for 6 departments
+  zh: "為 6 個部門客製 TIPTOP ERP"
+summary:
+  vi: Hơn 90 chương trình và báo cáo Genero 4GL trên Oracle, viết mới hoặc chỉnh sửa qua khoảng 120 yêu cầu thay đổi cho nhân sự, kế hoạch, kế toán, thu mua, môi trường và kỹ thuật - kèm khoảng 30 bảng tùy biến.
+  en: More than 90 Genero 4GL programs and reports on Oracle, written or modified across about 120 change requests for HR, planning, accounting, purchasing, environment and engineering - with about 30 custom tables.
+  zh: "在 Oracle 上新增或修改超過 90 支 Genero 4GL 程式與報表，處理約 120 項變更需求，服務人資、生管、會計、採購、環保與工程部門，另含約 30 張客製資料表。"
+roleDetail:
+  vi: Lập trình viên trong nhóm ERP — phân tích yêu cầu, thiết kế bảng, viết chương trình và báo cáo, triển khai, phân quyền và điều phối phát hành chương trình của nhóm.
+  en: Developer in the ERP team — requirement analysis, table design, programs and reports, deployment, permissions and coordinating the team's program releases.
+  zh: "ERP 團隊開發人員 — 需求分析、資料表設計、程式與報表開發、部署、權限設定，並協調團隊的程式發行。"
+context:
+  vi: Các phòng ban liên tục cần thêm chức năng ngoài phần chuẩn của ERP - từ số hoá biểu mẫu giấy, ngân sách, lương thưởng đến kế hoạch sản xuất. Mỗi thay đổi phải chạy trên Oracle dùng chung và đi qua môi trường test trước khi lên production.
+  en: Departments keep needing functions beyond the standard ERP - from digitising paper forms, budgets and payroll items to production planning. Every change runs on the shared Oracle database and has to pass through test before production.
+  zh: "各部門持續需要 ERP 標準功能以外的作業 — 從紙本表單數位化、預算、薪資項目到生產計畫。每項變更都在共用的 Oracle 資料庫上運行，且必須先經過測試環境才能上正式環境。"
+problem:
+  vi:
+    - Yêu cầu đến từ nhiều phòng ban với nghiệp vụ rất khác nhau, phải hiểu đúng quy trình trước khi viết code.
+    - Biểu mẫu giấy không có cấu trúc, cần chuẩn hoá thành dữ liệu đầu đơn - thân đơn.
+    - Phát hành phải đi qua 3 môi trường (VN → test → production) mà không làm hỏng chương trình đang chạy.
+  en:
+    - Requests come from departments with very different processes, which must be understood correctly before coding.
+    - Paper forms are unstructured and need normalising into header/detail data.
+    - Releases go through 3 environments (VN → test → production) without breaking programs in use.
+  zh:
+    - "需求來自流程差異很大的各部門，撰寫程式前必須正確理解作業流程。"
+    - "紙本表單沒有結構，需要正規化為單頭／單身資料。"
+    - "發行需經過 3 個環境（VN → 測試 → 正式），且不能影響正在使用的程式。"
+solution:
+  vi:
+    - Số hoá biểu mẫu giấy đo hiệu suất chuyền theo chuẩn 3NF đầu-thân đơn.
+    - Phiếu lĩnh vật tư & phân tích xuất kho theo loại vật tư; module giao dịch liên kết (transfer pricing).
+    - Ngân sách khấu hao, chi phí, nhiên liệu; lương & nhân sự - khoản thưởng, tiền trực ca đêm, phân tích tăng ca.
+    - Thiết lập ngày sản xuất đặc biệt cho lập lịch APS, cảnh báo vật liệu đặc biệt trên kế hoạch.
+    - Cập nhật hàng loạt giờ công chuẩn từ Excel trong một transaction (Python + SQL*Loader).
+    - Báo cáo Crystal Reports; phân quyền và triển khai cho từng phòng ban.
+  en:
+    - Digitised paper line-efficiency forms into 3NF header/detail data.
+    - Material requisitions & issue analysis by item type; related-party transaction (transfer pricing) module.
+    - Depreciation, cost and fuel budgets; payroll & HR - bonus items, night-duty pay, overtime analysis.
+    - Special production-day settings for APS scheduling and special-material alerts on the plan.
+    - Bulk update of standard labour hours from Excel in one transaction (Python + SQL*Loader).
+    - Crystal Reports output; permissions and deployment per department.
+  zh:
+    - "將產線效率紙本表單數位化為 3NF 單頭／單身資料。"
+    - "領料單與依物料類別的發料分析；關係人交易（移轉訂價）模組。"
+    - "折舊、成本與燃料預算；薪資與人事 — 獎金項目、夜班值勤津貼、加班分析。"
+    - "APS 排程的特殊生產天數設定，以及計畫上的特殊物料提醒。"
+    - "在單一交易中由 Excel 批次更新標準工時（Python + SQL*Loader）。"
+    - "Crystal Reports 報表；依部門設定權限與部署。"
+results:
+  vi:
+    - Hơn 90 chương trình và báo cáo đang được các phòng ban dùng hằng ngày.
+    - Khoảng 120 yêu cầu thay đổi đã xử lý trong giai đoạn 2023-2026, khoảng 30 bảng tùy biến.
+  en:
+    - More than 90 programs and reports in daily use across departments.
+    - About 120 change requests handled in 2023-2026, about 30 custom tables.
+  zh:
+    - "超過 90 支程式與報表，各部門每天使用。"
+    - "2023-2026 年間處理約 120 項變更需求，約 30 張客製資料表。"
+highlights:
+  - value: "90+"
+    label: { vi: chương trình & báo cáo, en: programs & reports, zh: "支程式與報表" }
+  - value: "~120"
+    label: { vi: yêu cầu thay đổi, en: change requests, zh: "項變更需求" }
+  - value: "~30"
+    label: { vi: bảng tùy biến, en: custom tables, zh: "張客製資料表" }
+architecture:
+  - layer: { vi: Người dùng, en: Users, zh: "使用者" }
+    nodes: [HR, Planning, Accounting, Purchasing, Environment, Engineering]
+  - layer: { vi: ERP, en: ERP, zh: "ERP" }
+    nodes: [Genero 4GL programs, Crystal Reports, Permissions]
+  - layer: { vi: Dữ liệu, en: Data, zh: "資料" }
+    nodes: [Oracle, Custom tables, SQL*Loader]
+  - layer: { vi: Phát hành, en: Release, zh: "發行" }
+    nodes: [VN dev, Test, Production]

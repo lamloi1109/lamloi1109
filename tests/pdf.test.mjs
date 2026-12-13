@@ -225,7 +225,7 @@ describe('Print route (/print/) light-mode A4 layout & content', () => {
         'Found unreplaced {{...}} placeholder token on /print/',
       );
 
-      assert.equal(projectsVi.length, 9, `Expected 9 featured projects, found ${projectsVi.length}`);
+      assert.equal(projectsVi.length, 10, `Expected 10 featured projects, found ${projectsVi.length}`);
       for (const project of projectsVi) {
         assert.ok(
           snapshot.bodyText.includes(project.code),
@@ -237,7 +237,7 @@ describe('Print route (/print/) light-mode A4 layout & content', () => {
         );
       }
 
-      assert.equal(groups.length, 5, `Expected 5 project groups, found ${groups.length}`);
+      assert.equal(groups.length, 4, `Expected 4 project groups, found ${groups.length}`);
       for (const group of groups) {
         assert.ok(
           snapshot.h3s.includes(group.title.vi),

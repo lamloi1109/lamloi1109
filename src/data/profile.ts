@@ -6,8 +6,8 @@ export const profile = {
   github: 'https://github.com/lamloi1109',
   linkedin: 'https://www.linkedin.com/in/phuoc-loi-lam-ab105b3b7/',
   title: {
-    vi: 'Full-stack & ERP Developer — Hệ thống sản xuất',
-    en: 'Full-stack & ERP Developer — Manufacturing Systems', zh: 'Full-stack 與 ERP 開發工程師 — 製造系統',
+    vi: 'ERP/MES Developer — Hệ thống sản xuất',
+    en: 'ERP/MES Developer — Manufacturing Systems', zh: 'ERP／MES 開發工程師 — 製造系統',
   },
   tagline: {
     vi: 'Tôi xây phần mềm chạy trong nhà máy sản xuất pin & ắc quy (FDI): từ trạm quét QR ở chuyền, pipeline dữ liệu về ERP, đến dashboard TV real-time cho ban quản lý.',

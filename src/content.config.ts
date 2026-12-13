@@ -12,7 +12,7 @@ const projects = defineCollection({
     code: z.string(),
     year: z.string(),
     role: z.enum(['solo', 'lead', 'team']),
-    mockup: z.enum(['kpi', 'spc', 'app', 'flow', 'web', 'chat', 'solar']),
+    mockup: z.enum(['kpi', 'spc', 'app', 'flow', 'web', 'chat', 'solar', 'erp']),
     stack: z.array(z.string()),
     tags: z.array(z.string()),
     title: localized,

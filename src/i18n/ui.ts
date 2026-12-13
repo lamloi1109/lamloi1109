@@ -9,8 +9,8 @@ export const ui = {
     role: 'Vai trò', results: 'Kết quả', architecture: 'Kiến trúc',
     roles: { solo: 'Làm một mình', lead: 'Dev chính', team: 'Thành viên nhóm' },
     mockNote: 'Minh hoạ với dữ liệu giả lập', years: 'năm kinh nghiệm',
-    skillsNote: 'Tự tổng hợp từ các dự án — số bên cạnh là số dự án dùng kỹ năng đó.',
-    privacy: 'Các dự án là hệ thống nội bộ; tên công ty, dữ liệu và mã nguồn đã được ẩn.',
+    skillsNote: 'Kỹ năng chính cho ERP/MES đứng trước; phần còn lại tổng hợp từ các dự án.',
+    privacy: 'Các dự án là hệ thống nội bộ; dữ liệu, mã nguồn và thông tin nội bộ đã được ẩn.',
     pdf: 'Tải PDF', theme: 'Đổi giao diện sáng/tối',
   },
   en: {
@@ -20,8 +20,8 @@ export const ui = {
     role: 'My role', results: 'Outcome', architecture: 'Architecture',
     roles: { solo: 'Solo', lead: 'Lead developer', team: 'Team member' },
     mockNote: 'Illustration with mock data', years: 'years of experience',
-    skillsNote: 'Generated from the projects — the number is how many projects use each skill.',
-    privacy: 'These are internal systems; company names, data and source code are withheld.',
+    skillsNote: 'Core ERP/MES skills first; the rest are gathered from the projects.',
+    privacy: 'These are internal systems; data, source code and internal details are withheld.',
     pdf: 'Download PDF', theme: 'Toggle light/dark',
   },
   zh: {
@@ -31,8 +31,8 @@ export const ui = {
     role: '我的角色', results: '成果', architecture: '架構',
     roles: { solo: '獨立開發', lead: '主要開發者', team: '團隊成員' },
     mockNote: '以模擬資料呈現的示意圖', years: '年經驗',
-    skillsNote: '由各專案自動彙整 — 旁邊的數字是使用該技能的專案數。',
-    privacy: '這些專案皆為內部系統；公司名稱、資料與原始碼均已隱去。',
+    skillsNote: 'ERP／MES 核心技能排在前面；其餘由各專案彙整。',
+    privacy: '這些專案皆為內部系統；資料、原始碼與內部資訊均已隱去。',
     pdf: '下載 PDF', theme: '切換亮色／暗色',
   },
 } as const;

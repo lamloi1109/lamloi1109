@@ -1,10 +1,10 @@
-order: 3
+order: 2
 code: QR-TRACE
 year: "2025–2026"
 role: team
 mockup: flow
 stack: [VB.NET, C#, WinForms, PHP, MySQL, Pentaho ETL, Oracle, SQLite, Crystal Reports]
-tags: [Desktop, PHP, Oracle, MySQL, ETL, Traceability, Reporting]
+tags: [MES, Desktop, PHP, Oracle, MySQL, ETL, Traceability, Reporting]
 title:
   vi: Nền tảng truy xuất QR toàn chuyền sản xuất
   en: Production-line QR traceability platform

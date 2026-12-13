@@ -1,6 +1,6 @@
 ## Hi, I'm Phuoc Loi 👋
 
-**Full-stack & ERP Developer — Manufacturing Systems** *(3+ years)*
+**ERP/MES Developer — Manufacturing Systems** *(3+ years)*
 
 🏭 Based in Vietnam, working at a battery manufacturing company — one foot in legacy enterprise systems (Genero 4GL, TIPTOP ERP), the other in shop-floor automation & self-hosted AI infrastructure.
 
@@ -10,12 +10,13 @@
 
 ### Featured systems
 
-- **AI-RAG** — Department-scoped internal AI knowledge assistant running 100% on-premise (`vLLM`, `LightRAG`, `Open WebUI`, `MinIO`, `Pentaho`).
+- **ERP-4GL** — TIPTOP ERP customization for 6 departments: 90+ Genero 4GL programs, Oracle `PL/SQL` and `Crystal Reports`, released through test → production (`Genero 4GL`, `Oracle`, `PL/SQL`, `Python`, `SQL*Loader`).
 - **OEE-RT** — Event-driven real-time OEE dashboard (`Oracle CQN`, `PL/SQL`, `WinForms`, `SunnyUI`) replacing heavy polling with push notifications.
 - **QR-TRACE** — Plant-wide QR traceability pipeline (`WinForms`, `PHP`, `MySQL`, `Pentaho ETL`, `Oracle`, `Crystal Reports`).
 - **DCH-SPC & PLC-SPC** — Real-time discharge & acid-fill SPC stations reading directly from machines/PLCs (`Modbus TCP`, `OPC DA`, `SQLite`, `C#`).
 - **LI-TRACE** — Lithium cell traceability with automated `Serial/RS-232` IR/OCV grading synced across 7 scan stations on ERP.
 - **HR-EVAL, TV-DASH & SOLAR** — Internal HR evaluation workflow (`Next.js 14`, `PHP`), shared plant TV dashboard, and solar monitoring web app.
+- **AI-RAG** — Department-scoped internal AI knowledge assistant running 100% on-premise (`vLLM`, `LightRAG`, `Open WebUI`, `MinIO`, `Pentaho`).
 
 *(Company names, internal IPs, source code, and production data are anonymized across all public descriptions and mockups.)*
 
@@ -54,8 +55,8 @@ npm test           # build + smoke checks (routes/i18n/links/anonymization/stric
 
 #### Content structure
 - Personal profile: `src/data/profile.ts` (`vi` / `en` / `zh`).
-- Featured projects (`9`): `src/content/projects/*.yaml` — every localized field and architecture layer requires `vi`, `en`, and `zh` (schema in `src/content.config.ts`).
-- Other work areas (`5` groups): `src/data/groups.ts` (`vi` / `en` / `zh`).
+- Featured projects (`10`): `src/content/projects/*.yaml` — every localized field and architecture layer requires `vi`, `en`, and `zh` (schema in `src/content.config.ts`).
+- Other work areas (`4` groups): `src/data/groups.ts` (`vi` / `en` / `zh`).
 - Static UI strings & base URL helpers: `src/i18n/ui.ts`.
 - Auto-aggregated skills from project `tags` + `stack` and group `tags`: `src/i18n/data.ts`.
 - 1-page A4 Vietnamese print summary: `src/pages/print.astro` → exported by `scripts/export-pdf.mjs`.

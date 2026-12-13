@@ -1,10 +1,10 @@
-order: 5
+order: 3
 code: OEE-RT
 year: "2026"
 role: lead
 mockup: kpi
 stack: [C#, WinForms, .NET 4.6.2, SunnyUI, Oracle 10g, PL/SQL, Oracle CQN, DBMS_SCHEDULER, ClickOnce]
-tags: [Desktop, Oracle, Dashboard, Real-time, Database design]
+tags: [MES, Desktop, Oracle, Dashboard, Real-time, Database design, PL/SQL]
 title:
   vi: Dashboard hiệu suất (OEE) real-time hướng sự kiện
   en: Event-driven real-time OEE dashboard

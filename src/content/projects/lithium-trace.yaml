@@ -1,10 +1,10 @@
-order: 6
+order: 4
 code: LI-TRACE
 year: "2025–2026"
 role: lead
 mockup: app
 stack: [C#, WinForms, Serial/RS-232, NPOI, Oracle, Genero 4GL]
-tags: [Desktop, Hardware integration, Oracle, ERP, Traceability]
+tags: [MES, Desktop, Hardware integration, Oracle, ERP, Traceability]
 title:
   vi: Truy xuất cell pin lithium & đo IR/OCV tự động
   en: Lithium cell traceability with automated IR/OCV testing

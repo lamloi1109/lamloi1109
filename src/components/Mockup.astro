@@ -1,6 +1,6 @@
 ---
 // Illustrative mockups rendered from fake, deterministic data. No real screenshots.
-interface Props { kind: 'kpi' | 'spc' | 'app' | 'flow' | 'web' | 'chat' | 'solar'; note: string; compact?: boolean; lang?: 'vi' | 'en' | 'zh' }
+interface Props { kind: 'kpi' | 'spc' | 'app' | 'flow' | 'web' | 'chat' | 'solar' | 'erp'; note: string; compact?: boolean; lang?: 'vi' | 'en' | 'zh' }
 const { kind, note, compact = false, lang = 'vi' } = Astro.props;
 const evals = lang === 'zh'
   ? [['OK', '報告如期完成', '已結案'], ['NG', '缺少交班紀錄', '待回覆'], ['OK', '流程改善提案', '已結案'], ['NG', '逾期回覆客戶', '重新提交']]
@@ -19,7 +19,12 @@ const chat = lang === 'zh'
   ? { q: 'Quy trình xin cấp lại thẻ nhân viên thế nào?', route: 'Định tuyến → Nhân sự', a: 'Điền biểu mẫu cấp lại thẻ, trưởng bộ phận ký, nộp về phòng Nhân sự. Thẻ mới có sau 2 ngày làm việc.', src: 'Nguồn: Quy định thẻ nhân viên · mục 3', deny: 'Bạn không có quyền xem tài liệu của bộ phận Kế toán.' }
   : { q: 'How do I get my staff card reissued?', route: 'Routed → HR', a: 'Fill in the reissue form, have your department head sign it and hand it to HR. The new card is ready in 2 working days.', src: 'Source: Staff card policy · section 3', deny: 'You do not have access to Accounting documents.' };
 const days = [[62, 38], [71, 29], [48, 52], [80, 20], [76, 24], [35, 65], [68, 32]];
-const title = { web: 'https://intranet/evaluations', chat: 'https://intranet/assistant', solar: 'https://intranet/solar' }[kind as string] ?? 'TV • SHIFT A';
+const erp = lang === 'zh'
+  ? { doc: '領料單', no: 'MR-2612-0042', dept: '部門', deptV: '包裝課', item: '料件', qty: '數量', unit: '單位', lines: [['鉛粉', '1,200', 'kg'], ['極板隔板', '3,500', 'pcs'], ['電池殼', '800', 'pcs']] }
+  : lang === 'vi'
+  ? { doc: 'Phiếu lĩnh vật tư', no: 'MR-2612-0042', dept: 'Bộ phận', deptV: 'Đóng gói', item: 'Vật tư', qty: 'SL', unit: 'ĐVT', lines: [['Bột chì', '1,200', 'kg'], ['Tấm cách', '3,500', 'pcs'], ['Vỏ bình', '800', 'pcs']] }
+  : { doc: 'Material requisition', no: 'MR-2612-0042', dept: 'Dept', deptV: 'Packing', item: 'Item', qty: 'Qty', unit: 'Unit', lines: [['Lead oxide', '1,200', 'kg'], ['Separator', '3,500', 'pcs'], ['Battery case', '800', 'pcs']] };
+const title = { web: 'https://intranet/evaluations', chat: 'https://intranet/assistant', solar: 'https://intranet/solar', erp: 'ERP • Genero 4GL' }[kind as string] ?? 'TV • SHIFT A';
 const y = (v: number) => 110 - ((v - 12.3) / 0.6) * 100;
 const path = spc.map((v, i) => `${i ? 'L' : 'M'}${10 + i * 13},${y(v).toFixed(1)}`).join(' ');
 ---
@@ -41,6 +46,20 @@ const path = spc.map((v, i) => `${i ? 'L' : 'M'}${10 + i * 13},${y(v).toFixed(1)
             <tr class="border-t border-line"><td class="py-1">{r.l}</td><td class="text-right">{r.pass}</td>
               <td class="w-1/2 pl-3"><div class="h-2 rounded bg-line"><div class:list={['h-2 rounded', r.ng > 10 ? 'bg-ng' : 'bg-ok']} style={`width:${Math.min(100, r.ng * 7)}%`}></div></div></td>
               <td class:list={['text-right', r.ng > 10 && 'text-ng']}>{r.ng}%</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+    )}
+    {kind === 'erp' && (
+      <div>
+        <div class="mb-2 grid grid-cols-3 gap-2">
+          <div class="col-span-2 rounded border border-line p-2"><div class="text-muted">{erp.doc}</div><div class="text-accent">{erp.no}</div></div>
+          <div class="rounded border border-line p-2"><div class="text-muted">{erp.dept}</div><div>{erp.deptV}</div></div>
+        </div>
+        <table class="w-full">
+          <thead class="text-muted"><tr><td>#</td><td>{erp.item}</td><td class="text-right">{erp.qty}</td><td class="text-right">{erp.unit}</td></tr></thead>
+          <tbody>{erp.lines.map(([n, q, u], i) => (
+            <tr class="border-t border-line"><td class="py-1">{i + 1}</td><td>{n}</td><td class="text-right">{q}</td><td class="text-right">{u}</td></tr>
           ))}</tbody>
         </table>
       </div>

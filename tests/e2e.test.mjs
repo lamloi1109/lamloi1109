@@ -15,7 +15,7 @@ const VIEWPORTS = [
 ];
 
 const SAMPLE_PROJECT_ID = 'hr-eval';
-const SAMPLE_TAGS = ['Web', 'AI'];
+const SAMPLE_TAGS = ['ERP', 'Web', 'AI'];
 
 let server;
 let browser;
