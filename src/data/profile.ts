@@ -2,7 +2,7 @@
 export const profile = {
   name: 'Lâm Phước Lợi',
   years: '3+',
-  email: 'lamloi12a1@gmail.com',
+  email: 'phuocloi1109.work@gmail.com',
   github: 'https://github.com/lamloi1109',
   linkedin: 'https://www.linkedin.com/in/phuoc-loi-lam-ab105b3b7/',
   title: {
